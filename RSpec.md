@@ -1,14 +1,4 @@
-# Syntax & Terminology
+Wiki for resources to automate tests with **RSpec**
 
-# Specs & Modules
-* Controller tests
-  * ControllerMacro
-* Model tests
-
-# FactoryBot
-* build vs create
-* using `traits` to setup different users
-
-## Best Practices 
-* use `let` instead of instance variables 
-* break up large *example* blocks into smaller tests 
+## References
+* [**RSpec - Relish**](https://relishapp.com/rspec/), official documentation site for RSpec
