@@ -56,11 +56,36 @@ end
 
 ### Include and require files 
 
+```ruby
+# /spec/rails_helper.rb
+# ...
+
+require 'rspec/rails'
+# ...
+
+require_relative 'support/controller_macros'
+
+RSpec.configure do |config| 
+  config.fixture_path = "#{::Rails.root}/spec/fixtures"
+
+  config.use_transactional_fixtures = true
+
+  config.infer_spec_type_from_file_location!
+
+  config.filter_rails_from_backtrace!
+
+  config.include Devise::Test::ControllerHelpers, :type => :controller
+  config.include FactoryBot::Syntax::Methods
+  config.extend ControllerMacros, :type => :controller
+end
+
+```
 
 ### Use the ControllerMacros methods to test code
 
 ```ruby
 # /spec/controllers/articles_controller_spec.rb
+require 'rails_helper'
 
 RSpec.describe ArticlesController, type: :controller do 
 
@@ -73,13 +98,14 @@ RSpec.describe ArticlesController, type: :controller do
 
   describe "GET index" do
     context "when user logged in" do
-      login_user
+      login_user # ControllerMacros module method
 
       it "can view all articles" do
         get :index, params: {}
         expect(response).to be_successful
       end
       it "can not delete articles" do
+        Article.create!(valid_attributes)
         expect {
           delete :destroy, params: {
             :id => @article.to_param
@@ -89,13 +115,14 @@ RSpec.describe ArticlesController, type: :controller do
     end
 
     context "when admin logged in" do
-      login_admin
+      login_admin # ControllerMacros module method
 
       it "can view all articles" do
         get :index, params: {}
         expect(response).to be_successful
       end
       it "can delete articles" do
+        Article.create!(valid_attributes)
         expect {
           delete :destroy, params: {
             :id => @article.to_param
