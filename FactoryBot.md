@@ -39,13 +39,12 @@ end
 
 Invoking `create(:user)` creates a User instance that you can test against. Adding attributes as options overrides the original attributes defined in the factory: `create(:user, password: 'notthatone')`.
 
-To see what attributes an object has, use the `attributes_for` method by passing the object as an argument. 
+To see what attributes an object has, use the `attributes_for` method by passing the object as an argument. It will return a hash of attributes. Since it's returning a hash, you can access the value of a specific attribute with square brackets:
 
 ```ruby
-attributes_for(:user)
+attributes_for(:user)         # { :email => "someone@email.com", :password => "notthatone" } 
+attributes_for(:user)[:email] # "someone@email.com"
 ```
-
-It will return a hash of attributes. To output the value of a specific attribute, append brackets with the desired attribute: `attributes_for(:user)[:email]` 
 
 ## `build` vs `create`
 
