@@ -3,7 +3,7 @@ scaffold specs
 ```ruby
 # RSpec also provides its own spec file generators
 $ rails generate rspec:model user
-      # create  spec/models/user_spec.rb
+      create  spec/models/user_spec.rb
 ```
 
 ## References
