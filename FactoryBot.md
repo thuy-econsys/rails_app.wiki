@@ -99,7 +99,7 @@ FactoryBot.define do
 end
 ```
 
-This resets the sequence between each and every test: 
+The following resets the sequence between each and every test. Not sure if it's needed as [running examples as transactions](https://relishapp.com/rspec/rspec-rails/docs/transactions) starts each example with a clean database: 
 
 ```ruby
 # ./spec/rails_helper.rb
