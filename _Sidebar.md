@@ -3,6 +3,7 @@
 ## [RSpec](https://github.com/EconSys/ta-planning-tool/wiki/RSpec)
 - [Setup and Installation](https://github.com/EconSys/ta-planning-tool/wiki/Setup-and-Installation)
 - [Best Practices](https://github.com/EconSys/ta-planning-tool/wiki/Best-Practices)
+- [Capybara](https://github.com/EconSys/ta-planning-tool/wiki/Capybara)
 - [FactoryBot](https://github.com/EconSys/ta-planning-tool/wiki/FactoryBot)
 - **Specs**
   - [Controller tests](https://github.com/EconSys/ta-planning-tool/wiki/Controller-tests)
