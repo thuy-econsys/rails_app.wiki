@@ -1,5 +1,24 @@
 Resources for test automation with **RSpec**
 
+## Run your tests
+
+Run specific tests by appending the line number of where the example group starts to the path to the tests preceded by a `:`. The following runs tests for example groups located in `a_spec.rb` file inside the `/spec` directory that start at line 37 and line 87.
+```ruby
+rspec ./spec/a_spec.rb:37:87
+```
+
+If you have followed the best practices of [describing your methods](https://www.betterspecs.org/#describe) with [brief, clear descriptions](https://www.betterspecs.org/#short), organize your tests with [`context`](https://www.betterspecs.org/#contexts), and follow the "[one expectation](https://www.betterspecs.org/#single)" tip, it's possible to use the `-e` option to search for specific strings or even Regex patterns with `-E` to run all the example groups for a method: 
+
+```ruby
+rspec ./spec/a_spec.rb -e "GET #edit"
+``` 
+
+Or run all the example groups for a particular expectation: 
+
+```ruby
+rspec ./spec/a_spec.rb -e "200 OK status"
+``` 
+
 ## References
 * [**RSpec - Relish**](https://relishapp.com/rspec/), official documentation site for RSpec
 * [`rspec-rails`](https://rubydoc.info/gems/rspec-rails/frames) library documentation
