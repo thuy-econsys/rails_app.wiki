@@ -37,7 +37,15 @@ FactoryBot.define do
 end
 ```
 
-Invoking `create(:user)` creates a User instance that you can test against. Adding attributes as options overrides the original attributes defined in the factory `create(:user, password: 'notthatone')`.
+Invoking `create(:user)` creates a User instance that you can test against. Adding attributes as options overrides the original attributes defined in the factory: `create(:user, password: 'notthatone')`.
+
+To see what attributes an object has, use the `attributes_for` method by passing the object as an argument. 
+
+```ruby
+attributes_for(:user)
+```
+
+It will return a hash of attributes. To output the value of a specific attribute, append brackets with the desired attribute: `attributes_for(:user)[:email]` 
 
 ## `build` vs `create`
 
@@ -84,7 +92,6 @@ end
 
 - [factoryBot/GETTING_STARTED - Traits](https://github.com/thoughtbot/factory_bot/blob/master/GETTING_STARTED.md#traits)
 
-## `attributes_for`
 
 ## References
 - [Working Effectively with Data Factories Using FactoryBot](https://semaphoreci.com/community/tutorials/working-effectively-with-data-factories-using-factorygirl)
