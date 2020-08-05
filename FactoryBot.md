@@ -1,4 +1,4 @@
-# Setup
+## Setup
 
 In the Gemfile: 
 
@@ -24,6 +24,21 @@ require_relative 'support/factory_bot'
 
 This facilitates invoking FactoryBot methods without having to prepend `FactoryBot.` Instead of `FactoryBot.create()` you can just use `create()` and FactoryBot is implied.   
 
+## Define factories
+
+Make sure to define factories either in factory file `/spec/factories.rb` or in a factories directory `/spec/factories/*.rb`.
+
+```ruby
+FactoryBot.define do
+  factory :user do
+    email { "someone@email.com" }
+    password { "password" }
+  end
+end
+```
+
+Invoking `create(:user)` creates a User instance that you can test against. Adding attributes as options overrides the original attributes defined in the factory `create(:user, password: 'notthatone')`.
+
 ## `build` vs `create`
 
 FactoryBot's **`build()`** is _instantiating_ an object, similar to Ruby's `.new`. **`create()`** _instantiates and saves_ the object to the database, similar to `.new` followed by a `.save` which is essentially a `.create`. Keep this in mind if you ever get _**rspec**_ error: 
@@ -43,6 +58,8 @@ FactoryBot.define do
   factory :user do
     name { Faker::Name.unique.name }
     sequence(:email) { |n| "email-#{n}@example.com" } # email-1@example.com, email-2@example.com, email-3@example.com...
+  end
+end
 ```
 
 This resets the sequence between each and every test: 
