@@ -17,4 +17,6 @@ The **User** model has _uniqueness validation_ for certain attributes so the tes
 
 ### setup different users
 
+- [factoryBot/GETTING_STARTED - Traits](https://github.com/thoughtbot/factory_bot/blob/master/GETTING_STARTED.md#traits)
+
 ## `attributes_for`
