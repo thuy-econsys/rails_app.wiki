@@ -20,3 +20,6 @@ The **User** model has _uniqueness validation_ for certain attributes so the tes
 - [factoryBot/GETTING_STARTED - Traits](https://github.com/thoughtbot/factory_bot/blob/master/GETTING_STARTED.md#traits)
 
 ## `attributes_for`
+
+## References
+- [Working Effectively with Data Factories Using FactoryBot](https://semaphoreci.com/community/tutorials/working-effectively-with-data-factories-using-factorygirl)
