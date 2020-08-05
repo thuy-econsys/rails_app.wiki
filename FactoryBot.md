@@ -46,7 +46,7 @@ attributes_for(:user)[:email] # "someone@email.com"
 
 ### setup different users using FactoryBot `traits` 
 
-One place to override attributes but also maintain the original is within the factory utilizing `trait`.
+One place to override attributes but also maintain the original is within the factory utilizing `traits`.
 
 ```ruby
   factory :user do
