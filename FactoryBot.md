@@ -44,6 +44,36 @@ attributes_for(:user)         # { :email => "someone@email.com", :password => "n
 attributes_for(:user)[:email] # "someone@email.com"
 ```
 
+### setup different users using FactoryBot `traits` 
+
+One place to override attributes but also maintain the original is within the factory utilizing `trait`.
+
+```ruby
+  factory :user do
+    sequence(:email) { |n| "user-#{n}@example.com" }
+    password {'Password1'}
+    password_confirmation {"#{password}"} 
+    account_type {0}
+    
+    # attributes for child user overriding parent traits
+    trait :admin do
+      password {'Password2'}
+      account_type {1}
+    end
+    trait :moderator do
+      password {'Password3'}
+      account_type {2}
+    end
+
+    # register child factories with their overriding traits
+    factory :admin, traits: [:admin] 
+    factory :moderator, traits: [:moderator]
+  end
+end
+```
+
+- [factoryBot/GETTING_STARTED - Traits](https://github.com/thoughtbot/factory_bot/blob/master/GETTING_STARTED.md#traits)
+
 ## `build` vs `create`
 
 FactoryBot's **`build()`** is _instantiating_ an object, similar to Ruby's `.new`. **`create()`** _instantiates and saves_ the object to the database, similar to `.new` followed by a `.save` which is essentially a `.create`. Keep this in mind if you ever get _**rspec**_ error: 
@@ -82,12 +112,6 @@ end
 - [when does factory girl create objects in db?](https://stackoverflow.com/questions/2697365/when-does-factory-girl-create-objects-in-db/2697416#2697416)
 - [Why does my test fail when I use FactoryGirl in this manner? | StackOverflow](https://stackoverflow.com/questions/12416105/why-does-my-test-fail-when-i-use-factorygirl-in-this-manner)
 - [Deterministic test data with Faker, FactoryBot, and RSpec](https://island94.org/2019/11/deterministic-test-data-with-faker-factorybot-and-rspec)
-
-## using `traits` 
-
-### setup different users
-
-- [factoryBot/GETTING_STARTED - Traits](https://github.com/thoughtbot/factory_bot/blob/master/GETTING_STARTED.md#traits)
 
 
 ## References
