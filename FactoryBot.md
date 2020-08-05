@@ -1,3 +1,29 @@
+# Setup
+
+In the Gemfile: 
+
+```ruby
+group :development, :test do
+  gem "factory_bot_rails"
+end
+```
+
+Either in `/spec/rails_helper` or a dedicated `/spec/support/factory_bot.rb` file, within the `RSpec.configure` block: 
+
+```ruby
+RSpec.configure do |config|
+  config.include FactoryBot::Syntax::Methods
+end
+```
+
+If you have setup a separate `/spec/support/factory_bot.rb`, you will need to require in the `/spec/rails_helper.rb`: 
+
+```ruby
+require_relative 'support/factory_bot'
+```
+
+This facilitates invoking FactoryBot methods without having to prepend `FactoryBot.` Instead of `FactoryBot.create()` you can just use `create()` and FactoryBot is implied.   
+
 ## `build` vs `create`
 
 FactoryBot's **`build()`** is _instantiating_ an object, similar to Ruby's `.new`. **`create()`** _instantiates and saves_ the object to the database, similar to `.new` followed by a `.save` which is essentially a `.create`. Keep this in mind if you ever get _**rspec**_ error: 
@@ -11,7 +37,7 @@ ActiveRecord::RecordInvalid:
 The **User** model has _uniqueness validation_ for the email attribute. If the value is hard-coded in your factory file, the tests will not even run if you try to `FactoryBot.create(:user)`. One way to get around the error is to use `sequence` to increment the FactoryBot object where `n` is the integer incrementing. Another is to utilize Faker's `unique` method.
 
 ```ruby
-# ./spec/factories.rb
+# /spec/factories.rb
 
 FactoryBot.define do
   factory :user do
