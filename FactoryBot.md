@@ -1,6 +1,6 @@
 ## `build` vs `create`
 
-**`build`** is _instantiating_ an object, similar to `.new`. **`create`** _instantiates and saves_ the object to the database, similar to `.new` followed by a `.save`. Keep this in mind if you ever get _**rspec**_ error: 
+**`build`** is _instantiating_ an object, similar to `.new`. **`create`** _instantiates and saves_ the object to the database, similar to `.new` followed by a `.save` which is essentially a `.create`. Keep this in mind if you ever get _**rspec**_ error: 
 
 
 ```ruby
