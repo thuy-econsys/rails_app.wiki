@@ -8,7 +8,7 @@ group :development, :test do
 end
 ```
 
-Either in `/spec/rails_helper` or a dedicated `/spec/support/factory_bot.rb` file, within the `RSpec.configure` block: 
+Include `FactoryBot::Syntax::Methods` which allows for invocation of `create()` instead of `FactoryBot.create()`. Either in `/spec/rails_helper` or a dedicated `/spec/support/factory_bot.rb` file, within the `RSpec.configure` block: 
 
 ```ruby
 RSpec.configure do |config|
@@ -21,8 +21,6 @@ With a separate setup `/spec/support/factory_bot.rb`, there needs to be a requir
 ```ruby
 require_relative 'support/factory_bot'
 ```
-
-This facilitates invoking FactoryBot methods without having to prepend `FactoryBot.` Instead of `FactoryBot.create()` you can just use `create()` and FactoryBot is implied.   
 
 ## Define factories
 
@@ -37,9 +35,9 @@ FactoryBot.define do
 end
 ```
 
-Invoking `create(:user)` creates a User instance that you can test against. Adding attributes as options overrides the original attributes defined in the factory: `create(:user, password: 'notthatone')`.
+Invoking `create(:user)` creates a User instance that can be tested against. Adding attributes as options overrides the original attributes defined in the factory: `create(:user, password: 'notthatone')`.
 
-To see what attributes an object has, use the `attributes_for` method by passing the object as an argument. It will return a hash of attributes. Since it's returning a hash, you can access the value of a specific attribute with square brackets:
+To see what attributes an object has, use the `attributes_for` method by passing the object as an argument. It will return a hash of the attributes, so it's possible to access the value of a specific attribute with square brackets:
 
 ```ruby
 attributes_for(:user)         # { :email => "someone@email.com", :password => "notthatone" } 
@@ -56,7 +54,7 @@ ActiveRecord::RecordInvalid:
         Validation failed: Email has already been taken
 ```
 
-The **User** model has _uniqueness validation_ for the email attribute. If the value is hard-coded in your factory file, the tests will not even run if you try to `FactoryBot.create(:user)`. One way to get around the error is to use `sequence` to increment the FactoryBot object where `n` is the integer incrementing. Another is to utilize Faker's `unique` method.
+The **User** model has _uniqueness validation_ for the email attribute. If the value is hard-coded in the factory file, the tests will not even run with the invocation of `create(:user)`. One way to get around the error is to use `sequence` to increment the FactoryBot object where `n` is the integer incrementing. Another is to utilize Faker's `unique` method.
 
 ```ruby
 # /spec/factories.rb
