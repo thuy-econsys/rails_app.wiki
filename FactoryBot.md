@@ -8,7 +8,12 @@ ActiveRecord::RecordInvalid:
         Validation failed: Email has already been taken
 ```
 
-The **User** model has _uniqueness validation_ for certain attributes so the tests will not even run if you try to run `FactoryBot.create(:user)` and the values are hard-coded in your factory file `./spec/factories.rb`
+The **User** model has _uniqueness validation_ for the email attribute so the tests will not even run if you try to run `FactoryBot.create(:user)` if the values are hard-coded in your factory file. One way to get around the error is to use `sequence` to increment the FactoryBot object. 
+
+```ruby
+# ./spec/factories.rb
+sequence(:email) { |n| "object-#{n}@example.com" } # object-4@example.com
+```
 
 - [when does factory girl create objects in db?](https://stackoverflow.com/questions/2697365/when-does-factory-girl-create-objects-in-db/2697416#2697416)
 - [Why does my test fail when I use FactoryGirl in this manner? | StackOverflow](https://stackoverflow.com/questions/12416105/why-does-my-test-fail-when-i-use-factorygirl-in-this-manner)
