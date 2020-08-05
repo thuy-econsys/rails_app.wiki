@@ -16,7 +16,7 @@ RSpec.configure do |config|
 end
 ```
 
-If you have setup a separate `/spec/support/factory_bot.rb`, you will need to require in the `/spec/rails_helper.rb`: 
+With a separate setup `/spec/support/factory_bot.rb`, there needs to be a require in the `/spec/rails_helper.rb`: 
 
 ```ruby
 require_relative 'support/factory_bot'
