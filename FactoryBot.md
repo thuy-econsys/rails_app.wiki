@@ -8,15 +8,28 @@ ActiveRecord::RecordInvalid:
         Validation failed: Email has already been taken
 ```
 
-The **User** model has _uniqueness validation_ for the email attribute so the tests will not even run if you try to run `FactoryBot.create(:user)` if the values are hard-coded in your factory file. One way to get around the error is to use `sequence` to increment the FactoryBot object. 
+The **User** model has _uniqueness validation_ for the email attribute. If the value is hard-coded in your factory file, the tests will not even run if you try to `FactoryBot.create(:user)`. One way to get around the error is to use `sequence` to increment the FactoryBot object. 
 
 ```ruby
 # ./spec/factories.rb
-sequence(:email) { |n| "object-#{n}@example.com" } # object-4@example.com
+sequence(:email) { |n| "email-#{n}@example.com" } # email-1@example.com, email-2@example.com, email-3@example.com...
+```
+
+This resets the sequence between each and every test: 
+
+```ruby
+# ./spec/rails_helper.rb
+
+RSpec.configure do |config|
+  config.after do
+    FactoryBot.rewind_sequences
+  end
+end
 ```
 
 - [when does factory girl create objects in db?](https://stackoverflow.com/questions/2697365/when-does-factory-girl-create-objects-in-db/2697416#2697416)
 - [Why does my test fail when I use FactoryGirl in this manner? | StackOverflow](https://stackoverflow.com/questions/12416105/why-does-my-test-fail-when-i-use-factorygirl-in-this-manner)
+- [Deterministic test data with Faker, FactoryBot, and RSpec](https://island94.org/2019/11/deterministic-test-data-with-faker-factorybot-and-rspec)
 
 ## using `traits` 
 
@@ -28,3 +41,4 @@ sequence(:email) { |n| "object-#{n}@example.com" } # object-4@example.com
 
 ## References
 - [Working Effectively with Data Factories Using FactoryBot](https://semaphoreci.com/community/tutorials/working-effectively-with-data-factories-using-factorygirl)
+- [faker-ruby/faker GitHub](https://github.com/faker-ruby/faker)
