@@ -51,17 +51,17 @@ One place to override attributes but also maintain the original is within the fa
 ```ruby
   factory :user do
     sequence(:email) { |n| "user-#{n}@example.com" }
-    password {'Password1'}
+    password {'userpassword'}
     password_confirmation {"#{password}"} 
     account_type {0}
     
     # attributes for child user overriding parent traits
     trait :admin do
-      password {'Password2'}
+      password {'adminpassword'}
       account_type {1}
     end
     trait :moderator do
-      password {'Password3'}
+      password {'modpassword'}
       account_type {2}
     end
 
