@@ -8,7 +8,7 @@ group :development, :test do
 end
 ```
 
-Include `FactoryBot::Syntax::Methods` which allows for invocation of `create()` instead of `FactoryBot.create()`. Either in `/spec/rails_helper` or a dedicated `/spec/support/factory_bot.rb` file, within the `RSpec.configure` block: 
+Include `FactoryBot::Syntax::Methods` to facilitate the simpler invocation of FactoryBot methods without having to prepend `FactoryBot.` For example, `create()` instead of `FactoryBot.create()`. Either in `/spec/rails_helper` or a dedicated `/spec/support/factory_bot.rb` file, within the `RSpec.configure` block: 
 
 ```ruby
 RSpec.configure do |config|
@@ -58,10 +58,12 @@ One place to override attributes but also maintain the original is within the fa
     # attributes for child user overriding parent traits
     trait :admin do
       email { "admin@example.com" }
+      password {"Password2!"}
       account_type {1}
     end
     trait :moderator do
       email { "mod@example.com" }
+      password {"Password3!"}
       account_type {2}
     end
 
@@ -72,7 +74,7 @@ One place to override attributes but also maintain the original is within the fa
 end
 ```
 
-- [factoryBot/GETTING_STARTED - Traits](https://github.com/thoughtbot/factory_bot/blob/master/GETTING_STARTED.md#traits)
+- [Getting Started - Traits | thoughtbot/factory_bot GitHub](https://github.com/thoughtbot/factory_bot/blob/master/GETTING_STARTED.md#traits)
 
 ## `build` vs `create`
 
@@ -115,5 +117,6 @@ end
 
 
 ## References
+- [Getting Started | thoughtbot/factory_bot GitHub](https://github.com/thoughtbot/factory_bot/blob/master/GETTING_STARTED.md)
 - [Working Effectively with Data Factories Using FactoryBot](https://semaphoreci.com/community/tutorials/working-effectively-with-data-factories-using-factorygirl)
 - [faker-ruby/faker GitHub](https://github.com/faker-ruby/faker)
