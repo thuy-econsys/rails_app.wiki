@@ -1,3 +1,7 @@
+### Define FactoryBot User
+
+Use FactoryBot's `trait` to [setup different users](https://github.com/EconSys/ta-planning-tool/wiki/FactoryBot#setup-different-users-using-factorybot-trait).
+
 ```ruby
 FactoryBot.define do
   factory :user do
@@ -20,6 +24,7 @@ end
 
 ```
 
+### Define helper methods
 
 ```ruby
 # /spec/support/controller_macros.rb
@@ -44,6 +49,59 @@ module ControllerMacros
     before(:each) do
       @request.env["devise.mapping"] = Devise.mappings[:moderator]
       sign_in create(:moderator)
+    end
+  end
+end
+```
+
+### Include and require files 
+
+
+### Use the ControllerMacros methods to test code
+
+```ruby
+# /spec/controllers/articles_controller_spec.rb
+
+RSpec.describe ArticlesController, type: :controller do 
+
+  let(:valid_attributes) {
+    {  
+      :title => "Title",
+      :content => "Lorem ipsum..."
+    }
+  }
+
+  describe "GET index" do
+    context "when user logged in" do
+      login_user
+
+      it "can view all articles" do
+        get :index, params: {}
+        expect(response).to be_successful
+      end
+      it "can not delete articles" do
+        expect {
+          delete :destroy, params: {
+            :id => @article.to_param
+          }
+        }.to change{ Article.count }.by(0)        
+      end 
+    end
+
+    context "when admin logged in" do
+      login_admin
+
+      it "can view all articles" do
+        get :index, params: {}
+        expect(response).to be_successful
+      end
+      it "can delete articles" do
+        expect {
+          delete :destroy, params: {
+            :id => @article.to_param
+          }
+        }.to change{ Article.count }.by(-1)        
+      end 
     end
   end
 end
