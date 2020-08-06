@@ -1,3 +1,19 @@
+## Configuration file
+
+```ruby
+RSpec.configure do |config| 
+  config.fixture_path = "#{::Rails.root}/spec/fixtures"
+
+  # set to true, database is rolled back after each example group is run
+  config.use_transactional_fixtures = true
+
+  # so that RSpec knows what the Spec type is based on directory location relative to ./spec
+  config.infer_spec_type_from_file_location!
+
+  config.filter_rails_from_backtrace!
+end
+```
+
 scaffold specs 
 
 ```ruby
