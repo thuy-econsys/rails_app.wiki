@@ -130,9 +130,12 @@ end
 
 ## Use Request instead of Controller Specs
 
-**RSpec** and **Rails** are both encouraging specs be written for **Request** and _not_ **Controller**. There is currently still support for Controller specs, but guessing that there will be more deprecation of Controller spec functionality down the road.
+**RSpec** and **Rails** are both encouraging specs be written for **Request** and _not_ **Controller**. There is currently still support for Controller specs, but guessing that there will be more deprecation of Controller spec functionality down the road. Based on the [release of RSpec 3.5](http://rspec.info/blog/2016/07/rspec-3-5-has-been-released/):
+
+> The official recommendation of the Rails team and the RSpec core team is to write [request specs](https://www.relishapp.com/rspec/rspec-rails/docs/request-specs/request-spec) instead. 
 
 - [README - Request specs | rspec/rspec-rails GitHub](https://github.com/rspec/rspec-rails#request-specs)
+- [RSpec 3.5 has been released! | RSpec blog](http://rspec.info/blog/2016/07/rspec-3-5-has-been-released/)
 
 ## References
 - [Controller specs | RSpec - Relish](https://relishapp.com/rspec/rspec-rails/v/4-0/docs/controller-specs)
