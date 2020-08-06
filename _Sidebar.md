@@ -12,4 +12,5 @@
 - [FactoryBot](https://github.com/EconSys/ta-planning-tool/wiki/FactoryBot)
 - **Specs**
   - [Controller tests](https://github.com/EconSys/ta-planning-tool/wiki/Controller-tests)
+  - [Feature tests](https://github.com/EconSys/ta-planning-tool/wiki/Feature-tests)
   - [Model tests](https://github.com/EconSys/ta-planning-tool/wiki/Model-tests)
