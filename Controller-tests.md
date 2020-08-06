@@ -132,7 +132,7 @@ end
 
 **RSpec** and **Rails** are both encouraging specs be written for **Request** and _not_ **Controller**. There is currently still support for Controller specs, but guessing that there will be more deprecation of Controller spec functionality down the road.
 
-- [rspec-rails README - Request specs | rspec/rspec-rails GitHub](https://github.com/rspec/rspec-rails#request-specs)
+- [README - Request specs | rspec/rspec-rails GitHub](https://github.com/rspec/rspec-rails#request-specs)
 
 ## References
 - [Controller specs | RSpec - Relish](https://relishapp.com/rspec/rspec-rails/v/4-0/docs/controller-specs)
