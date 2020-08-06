@@ -1,5 +1,7 @@
 ## Use System instead of Feature Specs
-**RSpec** team is transitioning Feature specs to System specs. 
+**RSpec** team is transitioning Feature specs to System specs. Based on the [release of RSpec 3.5](https://rspec.info/blog/2017/10/rspec-3-7-has-been-released/#rails-actiondispatchsystemtest-integration-system-specs):
+
+> As such, we are recommending that users on Rails 5.1 prefer writing system specs over feature specs for full application integration testing. 
 
 - [README - Feature specs | rspec/rspec-rails GitHub](https://github.com/rspec/rspec-rails#feature-specs)
 - [RSpec 3.7 has been released! - Rails: ActionDispatch::SystemTest integration (System specs) | RSpec Blog](https://rspec.info/blog/2017/10/rspec-3-7-has-been-released/#rails-actiondispatchsystemtest-integration-system-specs) 
