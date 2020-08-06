@@ -5,6 +5,7 @@
 
 - [README - Feature specs | rspec/rspec-rails GitHub](https://github.com/rspec/rspec-rails#feature-specs)
 - [RSpec 3.7 has been released! - Rails: ActionDispatch::SystemTest integration (System specs) | RSpec Blog](https://rspec.info/blog/2017/10/rspec-3-7-has-been-released/#rails-actiondispatchsystemtest-integration-system-specs) 
+- [The difference between system specs and feature specs](https://www.codewithjason.com/difference-system-specs-feature-specs/)
 
 ### Reference
 - [Feature spec | RSpec Rails - RSpec - Relish](https://relishapp.com/rspec/rspec-rails/docs/feature-specs/feature-spec)
