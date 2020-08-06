@@ -2,6 +2,7 @@
 
 ## [Docker](https://github.com/EconSys/ta-planning-tool/wiki/Docker)
 - [Installation](https://github.com/EconSys/ta-planning-tool/wiki/Installation)
+- [Dockerfile](https://github.com/EconSys/ta-planning-tool/wiki/Dockerfile)
 - [Dockerize Ruby on Rails](https://github.com/EconSys/ta-planning-tool/wiki/Dockerize-Ruby-on-Rails)
 
 ## [RSpec](https://github.com/EconSys/ta-planning-tool/wiki/RSpec)
