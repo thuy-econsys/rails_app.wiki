@@ -137,7 +137,7 @@ end
 - [README - Request specs | rspec/rspec-rails GitHub](https://github.com/rspec/rspec-rails#request-specs)
 - [RSpec 3.5 has been released! | RSpec blog](http://rspec.info/blog/2016/07/rspec-3-5-has-been-released/)
 - [RSpec — Controller or Request Specs?](https://medium.com/just-tech/rspec-controller-or-request-specs-d93ef563ef11)
-- [When I use controller/request specs and when I don’t](https://www.codewithjason.com/use-controller-request-specs-rails-dont/)
+- [When I use controller/request specs and when I don’t | Code with Jason](https://www.codewithjason.com/use-controller-request-specs-rails-dont/)
 
 ## References
 - [Controller specs | RSpec - Relish](https://relishapp.com/rspec/rspec-rails/v/4-0/docs/controller-specs)
