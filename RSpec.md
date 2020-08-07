@@ -7,6 +7,8 @@ Run specific tests by appending the line number of where the example group start
 rspec ./spec/a_spec.rb:37:87
 ```
 
+- [line number appended to file path | RSpec Core - RSpec - Relish](https://relishapp.com/rspec/rspec-core/docs/command-line/line-number-appended-to-file-path)
+
 If you have followed the best practices of [describing your methods](https://www.betterspecs.org/#describe) with [brief, clear descriptions](https://www.betterspecs.org/#short), organize your tests with [`context`](https://www.betterspecs.org/#contexts), and follow the "[one expectation](https://www.betterspecs.org/#single)" tip, it's possible to use the `-e` option to search for specific strings or even Regex patterns with `-E` to run all the example groups for a method: 
 
 ```ruby
