@@ -118,5 +118,6 @@ end
 
 ## References
 - [Getting Started | thoughtbot/factory_bot GitHub](https://github.com/thoughtbot/factory_bot/blob/master/GETTING_STARTED.md)
+- [Libraries » factory_bot (6.1.0) » Index » File: GETTING_STARTED ](https://www.rubydoc.info/gems/factory_bot/file/GETTING_STARTED.md#configure-your-test-suite)
 - [Working Effectively with Data Factories Using FactoryBot](https://semaphoreci.com/community/tutorials/working-effectively-with-data-factories-using-factorygirl)
 - [faker-ruby/faker GitHub](https://github.com/faker-ruby/faker)
