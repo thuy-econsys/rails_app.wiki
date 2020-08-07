@@ -2,7 +2,7 @@ Resources for test automation with **RSpec**
 
 ## Run your tests
 
-Run specific tests by appending the line number of where the example group starts to the path to the tests preceded by a `:`. The following runs tests for example groups located in `a_spec.rb` file inside the `/spec` directory that start at line 37 and line 87.
+Run specific tests by appending the line number of where the example group starts to spec file path preceded by a `:`. The following runs tests for example groups located in `a_spec.rb` file inside the `/spec` directory that start at line 37 and line 87.
 ```ruby
 rspec ./spec/a_spec.rb:37:87
 ```
