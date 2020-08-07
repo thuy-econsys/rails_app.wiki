@@ -19,6 +19,8 @@ Or run all the example groups for a particular expectation:
 rspec ./spec/a_spec.rb -e "200 OK status"
 ``` 
 
+- [`--example` option | RSpec Core - RSpec - Relish](https://relishapp.com/rspec/rspec-core/docs/command-line/example-option)
+
 ## References
 - [**RSpec - Relish**](https://relishapp.com/rspec/), official documentation site for RSpec
 - [`rspec-rails`](https://rubydoc.info/gems/rspec-rails/frames) library documentation
