@@ -1,4 +1,8 @@
-## Chain commands in `RUN`
+## organizer Dockerfile from _least changed_ first to _most changed_ last
+
+- [Best practices for writing Dockerfiles - Use multi-stage builds | Docker Documentation](https://docs.docker.com/develop/develop-images/dockerfile_best-practices/#use-multi-stage-builds) 
+
+## chain commands in `RUN`
 [Multiple RUN vs. single chained RUN in Dockerfile, what is better?](https://stackoverflow.com/questions/39223249/multiple-run-vs-single-chained-run-in-dockerfile-what-is-better)
 
 In particular, 
