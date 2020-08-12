@@ -6,12 +6,12 @@ Each step of instructions in your Dockerfile creates a layer and an intermediate
 
 ## chain commands in `RUN`
 
-Extraneous `RUN` commands causes unnecessary overheads and possible issues with dependency installations.
+Extraneous `RUN` commands causes unnecessary overheads and possible issues with dependency installations due to _caching_.
 
 In particular, 
 > Always combine RUN apt-get update with apt-get install in the same RUN statement.
 
-Running them separately can cause caching issues and running `apt-get install` later will fail.
+Running them separately can cause subsequent `apt-get install` calls to fail.
 
 - [Best practices for writing Dockerfiles - Run | Docker Documentation](https://docs.docker.com/develop/develop-images/dockerfile_best-practices/#run)
 - [Multiple RUN vs. single chained RUN in Dockerfile, what is better?](https://stackoverflow.com/questions/39223249/multiple-run-vs-single-chained-run-in-dockerfile-what-is-better)
