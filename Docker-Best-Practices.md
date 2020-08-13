@@ -18,7 +18,7 @@ RUN bundle install
 COPY . /project
 ```
 
-In a development environment, it's to be expected for there to be frequent changes to the source code. If the step for copying the source code to the container is moved just before `RUN bundle install`, every single time the source code is changed, re-building the container creates a new container for the layer and runs through the long process of installing all the Gem dependencies instead of being able to reuse the cached layer if `bundle install` ran before `COPY . /project`. Same scenario if`npm install` is run off of the `package.json` dependencies from scratch after each time the source code is changed. 
+Frequent changes to the source code are to be expected during development. If the step for copying the source code to the container is moved just before `RUN bundle install`, every single time the source code is changed, the `bundle install` layer will re-run the potentially long process of installing all the Gem dependencies instead of being able to reuse the cached layer if `bundle install` ran before `COPY . /project`. Same scenario for `npm install` which will re-install all the `package.json` dependencies from scratch after each time the source code is changed if it's placed after `COPY . /project` instructions. 
 
 - [Best practices for writing Dockerfiles - leverage build cache | Docker Documentation](https://docs.docker.com/develop/develop-images/dockerfile_best-practices/#leverage-build-cache) 
 
