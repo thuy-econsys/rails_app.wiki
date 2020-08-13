@@ -1,6 +1,24 @@
 ## leverage _build cache_
 
-Each step of instructions in your Dockerfile creates a layer and an intermediate container. If you organize the Dockerfile from _least changed_ to _most changed_, it allows for earlier layers to be cached and reused. Otherwise it's a domino-effect of changes where each layer after a change occurs must also be rebuilt from scratch even if no changes occur in all subsequent layers.
+Each step of instructions in your Dockerfile creates a layer and an intermediate container. If you organize the Dockerfile from _least changed_ to _most changed_, it allows for earlier layers to be cached and reused. Otherwise it's a domino-effect of changes where each layer after a change occurs must also be rebuilt from scratch even if no changes occur in any of the subsequent layers.
+
+Think of the layers as orders of operations and if you place one layer that doesn't change often and has a lot of overhead _after_ another layer that has the potential for changing frequently, the expensive layer will need to be rebuilt after each change in the layer before it. Consider the following scenario: 
+
+```bash
+# Dockerfile
+# ...
+
+# copy Gemfiles to container project folder, cached layer
+COPY Gemfile Gemfile.lock /project/
+
+# install Gems, cached layer 
+RUN bundle install
+
+# copy the rest of the source code for your application to container project folder
+COPY . /project
+```
+
+In a development environment, it's to be expected for there to be frequent changes to the source code. If the step for copying the source code to the container is moved just before `RUN bundle install`, every single time the source code is changed, re-building the container creates a new container for the layer and runs through the long process of installing all the Gem dependencies instead of being able to reuse the cached layer if `bundle install` ran before `COPY . /project`. Same scenario if`npm install` is run off of the `package.json` dependencies from scratch after each time the source code is changed. 
 
 - [Best practices for writing Dockerfiles - leverage build cache | Docker Documentation](https://docs.docker.com/develop/develop-images/dockerfile_best-practices/#leverage-build-cache) 
 
