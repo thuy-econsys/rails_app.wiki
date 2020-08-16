@@ -1,2 +1,2 @@
 ## References
-- [PostGreSQL](https://www.postgresql.org)
+- [PostGreSQL documentation](https://www.postgresql.org/docs/)
