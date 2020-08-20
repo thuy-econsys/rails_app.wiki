@@ -1,6 +1,6 @@
 ### FATAL: role "user_name" does not exist
 
-Make sure the role was created. First, login to the interactive PostgreSQL client for the `postgres` database and run `psql` command to list users `\du`:
+Make sure the role was created. Login to the interactive PostgreSQL client for the `postgres` database and run `psql` command to list users `\du`:
 
 ```bash
 $ psql -d postgres
