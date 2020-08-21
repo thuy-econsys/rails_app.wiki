@@ -7,7 +7,7 @@
 - [Installation](https://github.com/EconSys/ta-planning-tool/wiki/Installation)
 - [Docker Best Practices](https://github.com/EconSys/ta-planning-tool/wiki/Docker-Best-Practices)
 - [Dockerfile](https://github.com/EconSys/ta-planning-tool/wiki/Dockerfile)
-- [Port mapping](https://github.com/EconSys/ta-planning-tool/wiki/Port-mapping.md)
+- [Port mapping](https://github.com/EconSys/ta-planning-tool/wiki/Port-mapping)
 - [Dockerize Ruby on Rails](https://github.com/EconSys/ta-planning-tool/wiki/Dockerize-Ruby-on-Rails)
 
 ## [RSpec](https://github.com/EconSys/ta-planning-tool/wiki/RSpec)
