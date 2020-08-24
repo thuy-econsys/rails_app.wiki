@@ -1,12 +1,15 @@
 ### FATAL: role "user_name" does not exist
 
-Make sure the role was created. Login to the interactive PostgreSQL client for the `postgres` database and run `psql` command to list users `\du`:
+If this is the first time and the `user_name` is your operating system user name, you will need to create a postgres user/role with your OS name. To confirm that the role doesn't exist, login to the interactive PostgreSQL client as the `postgres` _OS superuser_, and run `psql` command to list users `\du`:
 
-```bash
-$ psql -d postgres
+```
+$ sudo -u postgres psql
+[sudo] password for user_name:
+psql (12.3)
+Type "help" for help.
 
 postgres=# \du
-                                   List of roles
+                                     List of roles
    Role name |                         Attributes                         | Member of 
 -------------+------------------------------------------------------------+-----------
  postgres    | Superuser, Create role, Create DB, Replication, Bypass RLS | {}
