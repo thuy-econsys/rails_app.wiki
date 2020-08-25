@@ -1,6 +1,6 @@
 ### FATAL: role "user_name" does not exist
 
-If this is the first time and the `user_name` is your operating system user name _and_ you plan on using that name to access databases, you will need to create a postgres user/role for your OS name. To confirm that the role doesn't exist, login to the interactive PostgreSQL client as the `postgres` _OS superuser_, and run `psql` command to list users as well as user permissions `\du`:
+If this is the first time and the `user_name` is your operating system user name _and_ you plan on using that name to access databases, you will need to create a postgres user/role for your OS name. To confirm that the role doesn't exist, login to the interactive PostgreSQL client as the `postgres` _OS superuser_ (also, the default PostgreSQL Superuser), and run `psql` command to list users as well as user permissions `\du`:
 
 ```
 $ sudo -u postgres psql
@@ -27,6 +27,27 @@ postgres=# \du
  user_name   | Create DB                                                  | {}
 ```
 An additional privilege that can be added to the user is `SUPERUSER`, but use that with caution.  
+
+### FATAL: password authentication failed for user "user_name" (PG::ConnectionBad)
+
+User is possibly missing a password, so check to make sure one exists for user. Note that the password is encrypted in `pg_shadow` table. If it doesn't exist, create one 
+
+```bash
+postgres=# SELECT * FROM pg_shadow;
+    usename | usesysid | usecreatedb | usesuper | userepl | usebypassrls | passwd | valuntil | useconfig 
+------------+----------+-------------+----------+---------+--------------+--------+----------+-----------
+ postgres   |       10 | t           | t        | f       | f            |        |          | 
+ user_name  |    16384 | t           | t        | f       | f            |        |          | 
+
+postgres=# ALTER USER user_name WITH PASSWORD 'somepassword';
+ALTER USER
+
+postgres=# SELECT * FROM pg_shadow;
+    usename | usesysid | usecreatedb | usesuper | userepl | usebypassrls |               passwd                | valuntil | useconfig 
+------------+----------+-------------+----------+---------+--------------+-------------------------------------+----------+-----------
+ postgres   |       10 | t           | t        | f       | f            |                                     |          | 
+ user_name  |    16384 | t           | t        | f       | f            | md58a5f57b1348cdf801de20ec30bb8b5af |          | 
+```
 
 ## References 
 - [**psql** - PostgreSQL interactive terminal documentation](https://www.postgresql.org/docs/9.1/app-psql.html)
