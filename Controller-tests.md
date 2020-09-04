@@ -4,21 +4,22 @@ Use FactoryBot's `trait` to [setup different users](https://github.com/EconSys/t
 
 ```ruby
 FactoryBot.define do
-  factory :user do
+  factory :user, class: User do
     sequence(:email) { |n| "user-#{n}@example.com" }
     password {"Password1"}
-    account_type {0}
+    password_confirmation {"#{password}"}
+    account_type {:author}
 
-    trait :admin do
-      account_type {1}
+    trait :admin_user do
+      account_type {:admin}
     end
 
-    trait :moderator do
-      account_type {2}
+    trait :moderator_user do
+      account_type {:moderator}
     end
 
-    factory :admin, traits: [:admin] 
-    factory :moderator, traits: [:moderator] 
+    factory :admin_user, traits: [:admin_user] 
+    factory :moderator_user, traits: [:moderator_user] 
   end
 end
 
@@ -40,15 +41,15 @@ module ControllerMacros
 
   def login_admin
     before(:each) do
-      @request.env["devise.mapping"] = Devise.mappings[:admin]
-      sign_in create(:admin)
+      @request.env["devise.mapping"] = Devise.mappings[:admin_user]
+      sign_in create(:admin_user)
     end
   end
 
   def login_moderator
     before(:each) do
-      @request.env["devise.mapping"] = Devise.mappings[:moderator]
-      sign_in create(:moderator)
+      @request.env["devise.mapping"] = Devise.mappings[:moderator_user]
+      sign_in create(:moderator_user)
     end
   end
 end
@@ -58,12 +59,14 @@ end
 
 ```ruby
 # /spec/rails_helper.rb
+require 'spec_helper'
+ENV['RAILS_ENV'] ||= 'test'
 # ...
 
 require 'rspec/rails'
 # ...
 
-require_relative 'support/controller_macros'
+require 'support/controller_macros'
 
 RSpec.configure do |config| 
   # ...
