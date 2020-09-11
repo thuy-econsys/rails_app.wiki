@@ -37,3 +37,4 @@ Running them separately can cause subsequent `apt-get install` calls to fail.
 ## References
 - [Docker development best practices | Docker Documentation](https://docs.docker.com/develop/dev-best-practices/)
 - [Best practices for writing Dockerfiles | Docker Documentation](https://docs.docker.com/develop/develop-images/dockerfile_best-practices/)
+- [How to Tell That Your Docker Setup Is Broken](https://vsupalov.com/docker-setup-broken/)
