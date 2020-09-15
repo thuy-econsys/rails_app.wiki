@@ -98,7 +98,7 @@ RSpec.describe ArticlesController, type: :controller do
       login_user # ControllerMacros module method
 
       it "can view all articles" do
-        get :index, params: {}
+        get :index
         expect(response).to be_successful
       end
       it "can not delete articles" do
@@ -115,7 +115,7 @@ RSpec.describe ArticlesController, type: :controller do
       login_admin # ControllerMacros module method
 
       it "can view all articles" do
-        get :index, params: {}
+        get :index
         expect(response).to be_successful
       end
       it "can delete articles" do
