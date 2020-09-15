@@ -19,7 +19,7 @@ end
 With a separate setup `/spec/support/factory_bot.rb`, there needs to be a require in the `/spec/rails_helper.rb`: 
 
 ```ruby
-require_relative 'support/factory_bot'
+require 'support/factory_bot'
 ```
 
 ## Define factories
