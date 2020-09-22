@@ -70,7 +70,7 @@ let(:valid_attributes) { attributes_for(:user) }
 ...
 ```
 
-Use with `let` instead of an instance variable, to have a _user_ object for testing: 
+Instead of an instance variable use the _lazy_ `let` to generate a _user_ object for testing as it will take up less resources: 
 
 ```ruby
 let(:test_user) { create(:user) }
