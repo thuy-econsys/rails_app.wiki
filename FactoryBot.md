@@ -50,6 +50,12 @@ Use `attributes_for` with `let` to generate a hash of valid attributes for your 
 let(:valid_attributes) { attributes_for(:user) }
 ```
 
+Use with `let` instead of an instance variable, to have a _user_ object for testing: 
+
+```ruby
+let(:test_user) { create(:user) }
+```
+
 ### setup different users using FactoryBot `trait` 
 
 One place to override attributes but also maintain the original is within the factory utilizing `trait`.
