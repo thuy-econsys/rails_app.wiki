@@ -48,12 +48,50 @@ Use `attributes_for` with `let` to generate a hash of valid attributes for your 
 
 ```ruby
 let(:valid_attributes) { attributes_for(:user) }
+
+...
+    context "for POST #create" do
+      it "creates a new user" do
+        expect {
+          post :create, params: {
+            :user => valid_attributes
+          }
+        }.to change{ User.count }.by(1)
+      end
+      it "redirects to user path, show action" do
+        post :create, params: {
+          :user => valid_attributes
+        }
+        expect(response).to have_http_status(302)
+        expect(response).to redirect_to(user_url(assigns(:user)))
+        expect(response).to redirect_to(:action => :show, :id => assigns(:user).id)
+      end
+    end
+...
 ```
 
 Use with `let` instead of an instance variable, to have a _user_ object for testing: 
 
 ```ruby
 let(:test_user) { create(:user) }
+
+...
+    context "for GET #edit" do
+      it "returns a 200 OK status" do
+        get :edit, params: {
+          :id => test_user.to_param
+        }
+        expect(response).to have_http_status(200)
+        expect(response).to have_http_status(:ok)
+      end
+      it "renders an 'edit' template" do
+        get :edit, params: {
+          :id => test_user.to_param
+        }
+        expect(response).to render_template(:edit)
+      end
+    end
+...
 ```
 
 ### setup different users using FactoryBot `trait` 
