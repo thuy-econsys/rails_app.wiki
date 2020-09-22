@@ -44,6 +44,12 @@ attributes_for(:user)         # { :email => "someone@email.com", :password => "n
 attributes_for(:user)[:email] # "someone@email.com"
 ```
 
+Use `attributes_for` with `let` to generate a hash of valid attributes for your specs: 
+
+```ruby
+let(:valid_attributes) { attributes_for(:user) }
+```
+
 ### setup different users using FactoryBot `trait` 
 
 One place to override attributes but also maintain the original is within the factory utilizing `trait`.
