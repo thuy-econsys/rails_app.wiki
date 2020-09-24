@@ -144,7 +144,7 @@ The **User** model has _uniqueness validation_ for the email attribute. If the v
 FactoryBot.define do
   factory :user do
     name { Faker::Name.unique.name }
-    sequence(:email) { |n| "email-#{n}@example.com" } # email-1@example.com, email-2@example.com, email-3@example.com...
+    sequence(:email) { |n| "#{name.parameterize}-#{n}@example.com" } # email-1@example.com, email-2@example.com, email-3@example.com...
   end
 end
 ```
