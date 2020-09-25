@@ -3,7 +3,7 @@
 If this is the first time and the `user_name` is your operating system user name _and_ you plan on using that name to access databases, you will need to create a postgres user/role for your OS name. To confirm that the role doesn't exist, login to the interactive PostgreSQL client as the `postgres` _OS superuser_ (also, the default PostgreSQL Superuser), and run `psql` command to list users as well as user permissions `\du`:
 
 ```
-$ sudo -u postgres psql
+$ sudo -u postgres psql postgres
 [sudo] password for user_name:
 psql (12.3)
 Type "help" for help.
