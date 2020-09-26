@@ -1,3 +1,13 @@
+### could not connect to server
+
+If there is an indication of `could not connect to server:` like **PG::ConnectionBad (could not connect to server: Connection refused)** make sure that the PostgreSQL server is running. If no, then start it:
+
+```bash
+$ pg_ctl status
+pg_ctl: no server running
+$ pg_ctl start
+```
+
 ### FATAL: role "user_name" does not exist
 
 If this is the first time and the `user_name` is your operating system user name _and_ you plan on using that name to access databases, you will need to create a postgres user/role for your OS name. To confirm that the role doesn't exist, login to the interactive PostgreSQL client as the `postgres` _OS superuser_ (also, the default PostgreSQL Superuser), and run `psql` command to list users as well as user permissions `\du`:
