@@ -37,4 +37,27 @@ $ gem install pg
 ...
 $ bundle install
 ```
-  
+
+Setup `/config/database.yml` to use the PostgreSQL *environment variables*
+```yml
+default: &default
+  adapter: postgresql
+  encoding: unicode
+  pool:     <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+  username: <%= ENV["PG_USERNAME"] %>
+  password: <%= ENV["PG_PASSWORD"] %>
+  host:     <%= ENV["PG_HOST"] %>
+  port:     <%= ENV["PG_PORT"] %>
+
+development:
+  <<: *default
+  database: rails_app_development
+
+test:
+  <<: *default
+  database: rails_app_test
+
+production:
+  <<: *default
+  database: <%= ENV["PG_DB_NAME"] || 'rails_app_production' %>
+```
