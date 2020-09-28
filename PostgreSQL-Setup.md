@@ -62,7 +62,12 @@ production:
   database: <%= ENV["PG_DB_NAME"] || 'rails_app_production' %>
 ```
 
-To interact with your database in psql client: 
+Login to the psql client with the PostgreSQL *environment variables* and run `\conninfo` inside the psql client to confirm your connection details: 
 ```bash
 $ psql -h $PG_HOST -U $PG_USERNAME -p $PG_PORT rails_app_development
+psql (12.4)
+Type "help" for help.
+
+rails_app_development=> \conninfo
+You are connected to database "rails_app_development" as user "<user_name>" on host "localhost" (address "::1") at port "5432".
 ```
