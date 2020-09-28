@@ -145,5 +145,7 @@ end
 ## References
 - [Controller specs | RSpec - Relish](https://relishapp.com/rspec/rspec-rails/v/4-0/docs/controller-specs)
 - [How To: Test controllers with Rails (and RSpec) | Devise Wiki](https://github.com/heartcombo/devise/wiki/How-To:-Test-controllers-with-Rails-(and-RSpec))
+- [Test helpers - Controller tests | Rails Setup](https://henrytabima.github.io/rails-setup/docs/devise/test-helpers#controller-tests)
+- [Test helpers - Integration tests | Rails Setup](https://henrytabima.github.io/rails-setup/docs/devise/test-helpers#integration-tests)
 - [Setup and test Rails 6.0 with RSpec, FactoryBot, and Devise](https://matthewhoelter.com/2019/09/12/setting-up-and-testing-rails-6.0-with-rspec-factorybot-and-devise.html)
 - [A simple login test with RSpec, Devise, FactoryBot in Rails](https://medium.com/@yutafujii_59175/a-simple-login-test-with-rspec-devise-factorybot-in-rails-29aeb2ebc4ab)
