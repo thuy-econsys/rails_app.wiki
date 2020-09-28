@@ -31,7 +31,7 @@ $ cat << EOF >> ~/.bash_profile
 > EOF
 ```
 
-Install PostgreSQL gem to your Rails project:
+Install PostgreSQL gem to your Rails project. Inside the Rails directory:
 ```bash
 $ gem install pg
 ...
