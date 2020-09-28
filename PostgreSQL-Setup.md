@@ -8,7 +8,7 @@ Initialize database. This needs to be performed only once to establish the datab
 $ initdb
 ```
 
-Start PostgreSQL server. Option `-l` designates the file path for the log file. An option `-D` designates location of data directory but since we have already established the `PGDATA` *environment variable* above, this is no longer necessary: 
+Start PostgreSQL server. Option `-l` designates the file path for the log file, which is optional. An option `-D` which designates location of data directory is normally required but since we have already established the `PGDATA` *environment variable* above, this is no longer necessary: 
 ```bash
 $ pg_ctl start -l /usr/local/var/log/postgres.log
 ```
