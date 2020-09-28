@@ -61,3 +61,8 @@ production:
   <<: *default
   database: <%= ENV["PG_DB_NAME"] || 'rails_app_production' %>
 ```
+
+To interact with your database in psql client: 
+```bash
+$ psql -h $PG_HOST -U $PG_USERNAME -p $PG_PORT rails_app_development
+```
