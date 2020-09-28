@@ -1,6 +1,7 @@
 # [Home](https://github.com/EconSys/ta-planning-tool/wiki)
 
 ## [PostgreSQL](https://github.com/EconSys/ta-planning-tool/wiki/PostgreSQL)
+- [Setup](https://github.com/EconSys/ta-planning-tool/wiki/PostgreSQL-Setup)
 - [Debugging](https://github.com/EconSys/ta-planning-tool/wiki/Debug-PostgreSQL)
 
 ## [Docker](https://github.com/EconSys/ta-planning-tool/wiki/Docker)
