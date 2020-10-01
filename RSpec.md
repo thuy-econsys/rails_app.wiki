@@ -27,7 +27,6 @@ rspec ./spec/a_spec.rb -e "200 OK status"
 - [**RSpec - Relish**](https://relishapp.com/rspec/), official documentation site for RSpec
 - [`rspec-rails`](https://rubydoc.info/gems/rspec-rails/frames) library documentation
 - [rspec/rspec-rails GitHub](https://github.com/rspec/rspec-rails)
-- [How I learned to test my Rails applications, Part 4: Controller specs | Everyday Rails](https://everydayrails.com/2012/04/07/testing-series-rspec-controllers.html)
 - [How We Test Rails Applications | thoughtbot](https://thoughtbot.com/blog/how-we-test-rails-applications)
 - [Testing Rails: How expert developers write maintainable tests](https://books.thoughtbot.com/assets/testing-rails.pdf) PDF from thoughtbot
 - [Setting up Rails testing with rspec, devise, and the gang | Will Schenk](https://willschenk.com/articles/2015/setting-up-testing/)
