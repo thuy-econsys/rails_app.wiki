@@ -141,6 +141,8 @@ end
 - [RSpec 3.5 has been released! | RSpec blog](http://rspec.info/blog/2016/07/rspec-3-5-has-been-released/)
 - [RSpec — Controller or Request Specs?](https://medium.com/just-tech/rspec-controller-or-request-specs-d93ef563ef11)
 - [When I use controller/request specs and when I don’t | Code with Jason](https://www.codewithjason.com/use-controller-request-specs-rails-dont/)
+- [Replacing RSpec controller specs, part 1: Request specs | Everyday Rails](https://everydayrails.com/2016/08/29/replace-rspec-controller-tests.html)
+- [Replacing RSpec controller specs, part 2: Feature specs | Everyday Rails](https://everydayrails.com/2016/09/05/replace-rspec-controller-tests.html)
 
 ## References
 - [Controller specs | RSpec - Relish](https://relishapp.com/rspec/rspec-rails/v/4-0/docs/controller-specs)
@@ -149,3 +151,4 @@ end
 - [Test helpers - Integration tests | Rails Setup](https://henrytabima.github.io/rails-setup/docs/devise/test-helpers#integration-tests)
 - [Setup and test Rails 6.0 with RSpec, FactoryBot, and Devise](https://matthewhoelter.com/2019/09/12/setting-up-and-testing-rails-6.0-with-rspec-factorybot-and-devise.html)
 - [A simple login test with RSpec, Devise, FactoryBot in Rails](https://medium.com/@yutafujii_59175/a-simple-login-test-with-rspec-devise-factorybot-in-rails-29aeb2ebc4ab)
+- [How I learned to test my Rails applications, Part 4: Controller specs | Everyday Rails](https://everydayrails.com/2012/04/07/testing-series-rspec-controllers.html)
