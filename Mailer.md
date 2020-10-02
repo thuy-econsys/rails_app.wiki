@@ -1,5 +1,39 @@
 # brain dump...
 
+## Model
+
+Run `rails generate migration AddApprovedToUsers approved:boolean` to generate a migration class that will add an _**approved**_ attribute. Inside the _**change**_ method, append `:default => false` so that Users start out as unapproved, awaiting administrator approval. 
+
+`db/migrate/YYYYMMDDHHMMSS_add_approved_to_users.rb`
+```ruby
+class AddApprovedToUsers < ActiveRecord::Migration[5.2]
+  def change
+    add_column :users, :approved, :boolean, :default => false
+  end
+end
+```
+
+Override methods and disallow User to self approve
+
+`app/models/user.rb`
+```ruby
+class User < ApplicationRecord
+  # Include default devise modules. Others available are:
+  # :confirmable, :lockable, :timeoutable, :trackable and :omniauthable
+  devise :database_authenticatable, :registerable, 
+         :recoverable, :rememberable, :validatable, :trackable
+...
+
+  def active_for_authentication? 
+    super && approved? 
+  end 
+  
+  def inactive_message 
+    approved? ? super : :not_approved
+  end
+end
+```
+
 `app/controllers/users/registrations_controller.rb`
 ```ruby
 ...
@@ -85,3 +119,5 @@ ActionMailer::Base.smtp_settings = {
 [Action Mailer Basics | Ruby on Rails Guides](https://guides.rubyonrails.org/action_mailer_basics.html)
 [Rails Mailer Tutorial](https://medium.com/@ericschwartz7/rails-mailer-tutorial-82700f6737d9)
 [How to Send Emails in Rails - a Comprehensive Tutorial| LaunchSchool](https://launchschool.com/blog/handling-emails-in-rails)
+[How To: Require admin to activate account before sign_in |  heartcombo/devise GitHub Wiki](https://github.com/heartcombo/devise/wiki/How-To:-Require-admin-to-activate-account-before-sign_in)
+[Modifying Authentication Behavior in Devise](https://chelseatroy.com/2019/04/08/modifying-authentication-behavior-in-devise/)
