@@ -2,7 +2,7 @@
 
 ## Model
 
-Run `rails generate migration AddApprovedToUsers approved:boolean` to generate a migration class that will add an _**approved**_ attribute. Inside the _**change**_ method, append `:default => false` so that Users start out as unapproved, awaiting administrator approval. 
+Run `rails generate migration AddApprovedToUsers approved:boolean` to generate a migration class that will add an _**approved**_ attribute column. Inside the _**change**_ method, append `:default => false` so that Users start out as unapproved, awaiting administrator approval. 
 
 `db/migrate/YYYYMMDDHHMMSS_add_approved_to_users.rb`
 ```ruby
@@ -34,33 +34,40 @@ class User < ApplicationRecord
 end
 ```
 
+## Controller
+
+Extend **Devise::RegistrationsController** so that we can override the **create** method. The generator generates a bunch of Devise controllers that will not be needed for this instance but informative in exposing the Devise controllers that are available, `rails generate devise:controllers users`. Also possible to just create the file that you need like so:  
+
 `app/controllers/users/registrations_controller.rb`
 ```ruby
-...
+class Users::RegistrationsController < Devise::RegistrationsController
+  before_action :configure_sign_up_params, only: [:create]
 
-# POST /resource
   def create
       super
       AdminMailer.with(user: @user).admin_approval_email.deliver
   end
 
-...
   protected
 
   def configure_sign_up_params
-    devise_parameter_sanitizer.permit(:sign_up, keys: [:notes])
+    devise_parameter_sanitizer.permit(:sign_up, keys: [:attribute])
   end
-
-  def configure_account_update_params
-    devise_parameter_sanitizer.permit(:account_update, keys: [:notes])
-  end
-...
+end
 ```
+
+And then you will also need to override the route for registrations controller to route to your **Users::RegistrationsController**:
+
+```ruby
+  devise_for :users, :controllers => { registrations: 'users/registrations' }
+```
+
+## Mailer
 
 `app/mailers/application_mailer.rb`
 ```ruby
 class ApplicationMailer < ActionMailer::Base
-  default from: '$MAILGUN_USERNAME' 
+  default from: 'someone@email.com' 
   layout 'mailer'
 end
 ```
@@ -79,6 +86,8 @@ end
 ```
 
 `admin_approval_email` returns an `ActionMailer::MessageDelivery` object which is a wrapper around a `Mail::Message` object. `ActionMailer::MessageDelivery` has a `message` method for inspecting or altering the `Mail::Message` object. 
+
+## Views
 
 `app/views/admin_mailer/admin_approval_email.html.erb`
 ```html
@@ -116,8 +125,8 @@ ActionMailer::Base.smtp_settings = {
 }
 ```
 
-[Action Mailer Basics | Ruby on Rails Guides](https://guides.rubyonrails.org/action_mailer_basics.html)
-[Rails Mailer Tutorial](https://medium.com/@ericschwartz7/rails-mailer-tutorial-82700f6737d9)
-[How to Send Emails in Rails - a Comprehensive Tutorial| LaunchSchool](https://launchschool.com/blog/handling-emails-in-rails)
-[How To: Require admin to activate account before sign_in |  heartcombo/devise GitHub Wiki](https://github.com/heartcombo/devise/wiki/How-To:-Require-admin-to-activate-account-before-sign_in)
-[Modifying Authentication Behavior in Devise](https://chelseatroy.com/2019/04/08/modifying-authentication-behavior-in-devise/)
+- [Action Mailer Basics | Ruby on Rails Guides](https://guides.rubyonrails.org/action_mailer_basics.html)
+- [Rails Mailer Tutorial](https://medium.com/@ericschwartz7/rails-mailer-tutorial-82700f6737d9)
+- [How to Send Emails in Rails - a Comprehensive Tutorial| LaunchSchool](https://launchschool.com/blog/handling-emails-in-rails)
+- [How To: Require admin to activate account before sign_in |  heartcombo/devise GitHub Wiki](https://github.com/heartcombo/devise/wiki/How-To:-Require-admin-to-activate-account-before-sign_in)
+- [Modifying Authentication Behavior in Devise](https://chelseatroy.com/2019/04/08/modifying-authentication-behavior-in-devise/)
