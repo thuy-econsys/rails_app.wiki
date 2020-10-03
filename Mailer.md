@@ -1,6 +1,6 @@
 # brain dump...
 
-## Model
+## Model 
 
 Run `rails generate migration AddApprovedToUsers approved:boolean` to generate a migration class that will add an _**approved**_ attribute column. Inside the _**change**_ method, append `:default => false` so that Users start out as unapproved, awaiting administrator approval. 
 
@@ -13,7 +13,10 @@ class AddApprovedToUsers < ActiveRecord::Migration[5.2]
 end
 ```
 
-Override methods and disallow User to self approve
+Time to override **Devise::Models::Authenticatable** methods. Note that in order to override, `super` also needs to be called as your methods are inheriting from the **Authenticatable** module. Calling `super` in `active_for_authentication?` returns a true. But we're overriding that  and also checking for the condition of `approved?`. The model is _active_, returns true, only if approved. 
+
+If `active_for_authentication?` evaluates to false and therefore the model is _inactive_, `inactive_message` is invoked. Normally the message is `:inactive` but the ternary operator overrides `super` as `approved?` returns false so the message is `:not_approved`. 
+
 
 `app/models/user.rb`
 ```ruby
@@ -130,3 +133,4 @@ ActionMailer::Base.smtp_settings = {
 - [How to Send Emails in Rails - a Comprehensive Tutorial| LaunchSchool](https://launchschool.com/blog/handling-emails-in-rails)
 - [How To: Require admin to activate account before sign_in |  heartcombo/devise GitHub Wiki](https://github.com/heartcombo/devise/wiki/How-To:-Require-admin-to-activate-account-before-sign_in)
 - [Modifying Authentication Behavior in Devise](https://chelseatroy.com/2019/04/08/modifying-authentication-behavior-in-devise/)
+- [Module: Devise::Models::Authenticatable](https://www.rubydoc.info/github/plataformatec/devise/master/Devise/Models/Authenticatable#)
