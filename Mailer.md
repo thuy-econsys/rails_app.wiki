@@ -99,33 +99,16 @@ end
 <p>An administrator can approve this registration by visiting the website and editing the user</p>
 ```
 
-```ruby
-def send_simple_message
-	RestClient.post "https://api:YOUR_API_KEY"\
-	"@api.mailgun.net/v3/YOUR_DOMAIN_NAME/messages",
-	:from => "Excited User <mailgun@YOUR_DOMAIN_NAME>"
-	:to => "bar@example.com, YOU@YOUR_DOMAIN_NAME",
-	:subject => "Hello",
-	:text => "Testing some Mailgun awesomness!"
-end
+You will get a `translation missing: en.devise.failure.user.not_approved` alert if you don't add a proper alert to your `config/locales/devise.en.yml` file: 
+```yml
 
-curl -s --user 'api:$MAILGUN_API_KEY' \
-    https://api.mailgun.net/v3/$MAILGUN_DOMAIN/messages \
-    -F from='thuy <mailgun@$MAILGUN_DOMAIN>' \
-    -F to=thuy@thuy.life \
-    -F subject='Hello to me' \
-    -F text='Testing Mailgun...'
-
-
-# SMTP settings for mailgun
-ActionMailer::Base.smtp_settings = {
-  :port           => 587,
-  :address        => "smtp.mailgun.org",
-  :domain         => ENV['$MAILGUN_DOMAIN'],
-  :user_name      => ENV['$MAILGUN_USERNAME'],
-  :password       => ENV['$MAILGUN_PASSWORD'],
-  :authentication => :plain,
-}
+en:
+  devise:
+...  
+    failure:
+...
+      user:
+        not_approved: "You have signed up successfully but your account has not been approved by your administrator yet."
 ```
 
 - [Action Mailer Basics | Ruby on Rails Guides](https://guides.rubyonrails.org/action_mailer_basics.html)
