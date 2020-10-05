@@ -1,6 +1,6 @@
 # brain dump...
 
-## Model
+## Model 
 
 Run `rails generate migration AddApprovedToUsers approved:boolean` to generate a migration class that will add an _**approved**_ attribute column. Inside the _**change**_ method, append `:default => false` so that Users start out as unapproved, awaiting administrator approval. 
 
@@ -13,7 +13,10 @@ class AddApprovedToUsers < ActiveRecord::Migration[5.2]
 end
 ```
 
-Override methods and disallow User to self approve
+Time to override **Devise::Models::Authenticatable** methods. Note that in order to override, `super` also needs to be called as your methods are inheriting from the **Authenticatable** module. Calling `super` in `active_for_authentication?` returns a true. But we're also checking for the condition of `approved?`. The model is _active_, returns true, only if approved. 
+
+If `active_for_authentication?` evaluates to false and therefore the model is _inactive_, `inactive_message` is invoked. Normally the message is `:inactive` but the ternary operator overrides `super` as `approved?` returns false so the message is `:not_approved`. 
+
 
 `app/models/user.rb`
 ```ruby
@@ -96,33 +99,16 @@ end
 <p>An administrator can approve this registration by visiting the website and editing the user</p>
 ```
 
-```ruby
-def send_simple_message
-	RestClient.post "https://api:YOUR_API_KEY"\
-	"@api.mailgun.net/v3/YOUR_DOMAIN_NAME/messages",
-	:from => "Excited User <mailgun@YOUR_DOMAIN_NAME>"
-	:to => "bar@example.com, YOU@YOUR_DOMAIN_NAME",
-	:subject => "Hello",
-	:text => "Testing some Mailgun awesomness!"
-end
+You will get a `translation missing: en.devise.failure.user.not_approved` alert if you don't add a proper alert to your `config/locales/devise.en.yml` file: 
+```yml
 
-curl -s --user 'api:$MAILGUN_API_KEY' \
-    https://api.mailgun.net/v3/$MAILGUN_DOMAIN/messages \
-    -F from='thuy <mailgun@$MAILGUN_DOMAIN>' \
-    -F to=thuy@thuy.life \
-    -F subject='Hello to me' \
-    -F text='Testing Mailgun...'
-
-
-# SMTP settings for mailgun
-ActionMailer::Base.smtp_settings = {
-  :port           => 587,
-  :address        => "smtp.mailgun.org",
-  :domain         => ENV['$MAILGUN_DOMAIN'],
-  :user_name      => ENV['$MAILGUN_USERNAME'],
-  :password       => ENV['$MAILGUN_PASSWORD'],
-  :authentication => :plain,
-}
+en:
+  devise:
+...  
+    failure:
+...
+      user:
+        not_approved: "You have signed up successfully but your account has not been approved by your administrator yet."
 ```
 
 - [Action Mailer Basics | Ruby on Rails Guides](https://guides.rubyonrails.org/action_mailer_basics.html)
@@ -130,3 +116,4 @@ ActionMailer::Base.smtp_settings = {
 - [How to Send Emails in Rails - a Comprehensive Tutorial| LaunchSchool](https://launchschool.com/blog/handling-emails-in-rails)
 - [How To: Require admin to activate account before sign_in |  heartcombo/devise GitHub Wiki](https://github.com/heartcombo/devise/wiki/How-To:-Require-admin-to-activate-account-before-sign_in)
 - [Modifying Authentication Behavior in Devise](https://chelseatroy.com/2019/04/08/modifying-authentication-behavior-in-devise/)
+- [Module: Devise::Models::Authenticatable](https://www.rubydoc.info/github/plataformatec/devise/master/Devise/Models/Authenticatable#)
