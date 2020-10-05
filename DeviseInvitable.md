@@ -46,3 +46,39 @@ cancel_user_registration GET    /users/cancel(.:format)            devise_invita
                          PUT    /users/invitation(.:format)        devise/invitations#update
                          POST   /users/invitation(.:format)        devise/invitations#create
 ```
+
+Inside the **rails console**, run `User.invite!(:email => "nobody@email.com")` to test out **DeviseInvitable** 
+
+This will generate a simulation of the **Devise::Mailer#invitation_instructions** process. Inside the email body, there will be a link, `http://localhost:3000/users/invitation/accept?invitation_token=<random_token_here>` which will take you to a page for setting a password for the user.
+
+In the **rails server**, you can follow along the routes that the process takes:
+
+```
+HTTP                                                     Controller#action                      Rendered View paths 
+GET "/users/sign_in"                                     Devise::SessionsController#new         devise/shared/_links.html.erb
+                                                                                                devise/sessions/new.html.erb within layouts/application
+
+GET "/users/invitation/accept?invitation_token=<token>   Devise::InvitationsController#edit     devise/invitations/edit.html.erb
+  Parameters: {"invitation_token"=>"<token>"}
+
+PUT "/users/invitation"                                  Devise::InvitationsController#update   devise/invitations/edit.html.erb
+                                                                                                Redirected to http://localhost:3000/  
+  Parameters: {"utf8"=>"✓", "authenticity_token"=>"<auth_token>", "user"=>{"invitation_token"=>"<token>", "password"=>"[FILTERED]", "password_confirmation"=>"[FILTERED]"}, "commit"=>"Set my password"}
+```
+
+Note that for the **HTTP PUT** action, there are 2 updates:
+```pry
+  User Update (0.6ms)  UPDATE "users" SET "invitation_token" = $1, "encrypted_password" = $2, "invitation_accepted_at" = $3, "updated_at" = $4 WHERE "users"."id" = $5  
+  [["invitation_token", nil], ["encrypted_password", "<hash>"], ["invitation_accepted_at", "2020-10-05 22:26:26.373091"], ["updated_at", "2020-10-05 22:26:26.374717"], ["id", 74]]
+
+  User Update (0.6ms)  UPDATE "users" SET "sign_in_count" = $1, "current_sign_in_at" = $2, "last_sign_in_at" = $3, "current_sign_in_ip" = $4, "last_sign_in_ip" = $5, "updated_at" = $6 WHERE "users"."id" = $7  
+  [["sign_in_count", 1], ["current_sign_in_at", "2020-10-05 22:26:26.380368"], ["last_sign_in_at", "2020-10-05 22:26:26.380368"], ["current_sign_in_ip", "::1/128"], ["last_sign_in_ip", "::1/128"], ["updated_at", "2020-10-05 22:26:26.381536"], ["id", 74]]
+```
+
+Those are attributes that you can access in the **rails console**, if you're interested: 
+
+```bash
+2.5.1 :033 > User.last.last_sign_in_ip
+  User Load (0.6ms)  SELECT  "users".* FROM "users" ORDER BY "users"."id" DESC LIMIT $1  [["LIMIT", 1]]
+ => #<IPAddr: IPv6:0000:0000:0000:0000:0000:0000:0000:0001/ffff:ffff:ffff:ffff:ffff:ffff:ffff:ffff> 
+```
