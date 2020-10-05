@@ -29,6 +29,7 @@ end
 
 Here are the routes created for DeviseInvitable: 
 ```bash
+                  Prefix Verb   URI Pattern                        Controller#Action
 cancel_user_registration GET    /users/cancel(.:format)            devise_invitable/registrations#cancel
    new_user_registration GET    /users/sign_up(.:format)           devise_invitable/registrations#new
   edit_user_registration GET    /users/edit(.:format)              devise_invitable/registrations#edit
