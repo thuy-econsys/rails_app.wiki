@@ -1,6 +1,6 @@
 ## letter_opener gem
 
-For sending mailers locally and testing if you have mostly wired everything up correctly.
+For previewing mailers locally in the browser and check if you have mostly wired everything up correctly.
 
 Add gem to your development group in your **Gemfile** and then run `bundle install`. Then go into `config/environments/development.rb` and configure the development settings: 
 ```ruby
