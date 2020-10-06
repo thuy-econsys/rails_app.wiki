@@ -85,7 +85,7 @@ Those are attributes that you can access in the **rails console**, if you're int
 
 # DB 
 
-seed some data: 
+seed some data but skip the invitation process, `u.skip_invitation = true`: 
 ```ruby
     def adduser(email, password)
       @user = User.invite!(:email => email) do |u|
