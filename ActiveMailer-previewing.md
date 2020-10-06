@@ -21,7 +21,7 @@ class ExampleMailerPreview < ActionMailer::Preview
 end
 ``` 
 
-The default directory of **ActionMailer::Preview** is **test/mailers/previews/** but if you're not using the MiniTest suite, it's possible to redirect to **spec/mailers/previews/** in the `config/application.rb`:
+The default directory of **ActionMailer::Preview** is **test/mailers/previews/**. But if you're not using the MiniTest suite, it's possible to redirect to **spec/mailers/previews/** in the `config/application.rb`:
 ```ruby
 config.action_mailer.preview_path = "#{Rails.root}/spec/mailers/previews"
 ```
