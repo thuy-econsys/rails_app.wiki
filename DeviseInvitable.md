@@ -82,3 +82,19 @@ Those are attributes that you can access in the **rails console**, if you're int
   User Load (0.6ms)  SELECT  "users".* FROM "users" ORDER BY "users"."id" DESC LIMIT $1  [["LIMIT", 1]]
  => #<IPAddr: IPv6:0000:0000:0000:0000:0000:0000:0000:0001/ffff:ffff:ffff:ffff:ffff:ffff:ffff:ffff> 
 ```
+
+# DB 
+
+seed some data: 
+```ruby
+    def adduser(email, password)
+      @user = User.invite!(:email => email) do |u|
+        u.skip_invitation = true
+      end
+      token = Devise::VERSION >= "3.1.0" ? @user.instance_variable_get(:@raw_invitation_token) : @user.invitation_token
+      User.accept_invitation!(:invitation_token => token, :password => password, :password_confirmation => password)
+
+      puts "Created User #{email} with password #{password}"
+      @user
+    end
+```
