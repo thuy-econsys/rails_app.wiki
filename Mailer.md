@@ -15,7 +15,7 @@ end
 
 Time to override **Devise::Models::Authenticatable** methods. Note that in order to override, `super` also needs to be called as your methods are inheriting from the **Authenticatable** module. Calling `super` in `active_for_authentication?` returns a true. But we're also checking for the condition of `approved?`. The model is _active_, returns true, only if approved. 
 
-If `active_for_authentication?` evaluates to false and therefore the model is _inactive_, `inactive_message` is invoked. Normally the message is `:inactive` but the ternary operator overrides `super` as `approved?` returns false so the message is `:not_approved`. 
+If `active_for_authentication?` evaluates to false and therefore the model is _inactive_, `inactive_message` is invoked. Normally the message is `:inactive` but the ternary operator overrides `super`, as `approved?` returns false, so the message is `:not_approved`. 
 
 
 `app/models/user.rb`
