@@ -107,7 +107,7 @@ The Administrators</br>
 </p>
 ```
 
-Will need to look more into the proper directory for _custom mailers_, as running `rails generate devise:views` generates a lot of views with views subdivided in their own directories, under `app/views/devise/`
+Running `rails generate devise:views` generates a lot of views with views subdivided in their own directories, under `app/views/devise/`. Note that the custom mailer is located in `app/views/` which is where the views are located if you run `rails generate mailer CustomMailer` per **ActionMailer** [documentation](https://guides.rubyonrails.org/action_mailer_basics.html#walkthrough-to-generating-a-mailer). 
 
 You will get a `translation missing: en.devise.failure.user.not_approved` alert if you don't add a proper alert to your `config/locales/devise.en.yml` file: 
 ```yml
