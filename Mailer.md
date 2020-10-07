@@ -39,9 +39,12 @@ end
 
 ## Controller
 
-Extend **Devise::RegistrationsController** so that we can override the **create** method. The generator generates a bunch of Devise controllers that will not be needed for this instance but informative in exposing the Devise controllers that are available, `rails generate devise:controllers users`. Also possible to just create the file that you need like so:  
+Extend **Devise::RegistrationsController** so that we can override the **create** method. The generator generates a bunch of Devise controllers that will not be needed for this instance but informative in exposing the Devise controllers that are available, `rails generate devise:controllers users`. It's possible to generate only specific controllers with the `-c` flag followed by each controller, no commas:
+```bash
+rails generate devise:controllers users -c registrations
+```
 
-`app/controllers/users/registrations_controller.rb`
+Also possible to just create the file that you need like by creating `app/controllers/users/registrations_controller.rb` and defining like so:
 ```ruby
 class Users::RegistrationsController < Devise::RegistrationsController
   before_action :configure_sign_up_params, only: [:create]
@@ -94,10 +97,17 @@ end
 
 `app/views/admin_mailer/admin_approval_email.html.erb`
 ```html
-<h1><%= @user.email %> is awaiting admin approval</h1>
+<p>Thank you for signing up to our website.</p>
 
-<p>An administrator can approve this registration by visiting the website and editing the user</p>
+<p>The sign up was successful. However, we could not sign you in because your account is not yet activated.</p>
+
+<p>
+Respectfully,</br>
+The Administrators</br>
+</p>
 ```
+
+Will need to look more into the proper directory for _custom mailers_, as running `rails generate devise:views` generates a lot of views with views subdivided in their own directories, under `app/views/devise/`
 
 You will get a `translation missing: en.devise.failure.user.not_approved` alert if you don't add a proper alert to your `config/locales/devise.en.yml` file: 
 ```yml
