@@ -78,7 +78,7 @@ class ApplicationMailer < ActionMailer::Base
 end
 ```
 
-Note that in the overridden `Users::RegistrationsController#create` method, the `AdminMailer` passes a key value pair `(user: @user)` to `with`. This creates a `params[:user]` for the mailer action `admin_approval_email` to use, similar to how controllers have access to params.
+Note that in the overridden `Users::RegistrationsController#create` method, the `AdminMailer` passes a key value pair `(user: @user)` to **`.with`**. This creates a `params[:user]` for the mailer action `admin_approval_email` to use, similar to how controllers have access to params.
 
 `app/mailers/admin_mailer.rb`
 ```ruby
@@ -109,6 +109,10 @@ The Administrators</br>
 
 Running `rails generate devise:views` generates a lot of views with views subdivided in their own directories, under `app/views/devise/`. Note that the custom mailer is located in `app/views/` which is where the views are located if you run `rails generate mailer CustomMailer` per **ActionMailer** [documentation](https://guides.rubyonrails.org/action_mailer_basics.html#walkthrough-to-generating-a-mailer). 
 
+**NOTE:** Possibly need to keep track of this and ensure that Devise does not _override other mailer views_.
+
+---
+
 You will get a `translation missing: en.devise.failure.user.not_approved` alert if you don't add a proper alert to your `config/locales/devise.en.yml` file: 
 ```yml
 
@@ -126,4 +130,6 @@ en:
 - [How to Send Emails in Rails - a Comprehensive Tutorial| LaunchSchool](https://launchschool.com/blog/handling-emails-in-rails)
 - [How To: Require admin to activate account before sign_in |  heartcombo/devise GitHub Wiki](https://github.com/heartcombo/devise/wiki/How-To:-Require-admin-to-activate-account-before-sign_in)
 - [Modifying Authentication Behavior in Devise](https://chelseatroy.com/2019/04/08/modifying-authentication-behavior-in-devise/)
+- [How to override and customize Devise Mailers with Rails | Hacker Noon](https://hackernoon.com/how-to-override-and-customize-devise-mailers-with-rails-bada2cf5a1e1)
+- [Override Devise Mailer in Rails | Ruby in Rails - Ruby, Rails, Ruby on Rails Tutorials](https://rubyinrails.com/2019/09/16/override-devise-mailer-in-rails/)
 - [Module: Devise::Models::Authenticatable](https://www.rubydoc.info/github/plataformatec/devise/master/Devise/Models/Authenticatable#)
