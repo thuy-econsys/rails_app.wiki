@@ -13,10 +13,11 @@ class AddApprovedToUsers < ActiveRecord::Migration[5.2]
 end
 ```
 
-Time to override **Devise::Models::Authenticatable** methods. Note that in order to override, `super` also needs to be called as your methods are inheriting from the **Authenticatable** module. Calling `super` in `active_for_authentication?` returns a true. But we're also checking for the condition of `approved?`. The model is _active_, returns true, only if approved. 
+Time to override **Devise::Models::Authenticatable** methods: [`active_for_authentication?`](https://github.com/heartcombo/devise/blob/master/lib/devise/models/authenticatable.rb#L93), [`inactive_message`](https://github.com/heartcombo/devise/blob/master/lib/devise/models/authenticatable.rb#L97). Note that in order to override, `super` also needs to be called as your methods are _inheriting_ from the **Authenticatable** module. Calling `super` in `active_for_authentication?` returns a true. But we're also checking for the condition of `approved?`. The model is _active_, returns true, only if approved. 
 
 If `active_for_authentication?` evaluates to false and therefore the model is _inactive_, `inactive_message` is invoked. Normally the message is `:inactive` but the ternary operator overrides `super`, as `approved?` returns false, so the message is `:not_approved`. 
 
+If at this point, your mind is blown because "How the hell is a _module_ a _superclass_?", read [their explanation](https://github.com/heartcombo/devise/blob/master/lib/devise/models/authenticatable.rb#L37-#L54).
 
 `app/models/user.rb`
 ```ruby
