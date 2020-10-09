@@ -19,7 +19,7 @@ If `active_for_authentication?` evaluates to false and therefore the model is _i
 
 If at this point, your mind is blown because "How the hell is a _module_ a _superclass_?", read [their explanation](https://github.com/heartcombo/devise/blob/master/lib/devise/models/authenticatable.rb#L37-#L54).
 
-If you're wondering why it's not _included_ as a **devise** module in the User class below, read [this explanation](http://www.railstips.org/blog/archives/2009/05/15/include-vs-extend-in-ruby/) which breaks down _include_ and _extend_ in the context of Ruby. A little background in understanding [class and instance variables in Ruby](http://www.railstips.org/blog/archives/2006/11/18/class-and-instance-variables-in-ruby/) as well as [class and instance methods in Ruby](http://www.railstips.org/blog/archives/2009/05/11/class-and-instance-methods-in-ruby/) might be helpful.
+If you're wondering why **Devise::Models::Authenticatable** is not _included_ in the User class below like the other **devise** modules, read [this explanation](http://www.railstips.org/blog/archives/2009/05/15/include-vs-extend-in-ruby/) which breaks down _include_ and _extend_ in the context of Ruby. Might help to illuminate the purpose of `super`. A little background in understanding [class and instance variables in Ruby](http://www.railstips.org/blog/archives/2006/11/18/class-and-instance-variables-in-ruby/) as well as [class and instance methods in Ruby](http://www.railstips.org/blog/archives/2009/05/11/class-and-instance-methods-in-ruby/) might be helpful.
 
 `app/models/user.rb`
 ```ruby
