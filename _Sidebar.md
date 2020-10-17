@@ -6,7 +6,7 @@
 
 ## [Devise](https://github.com/thuy-econsys/rails_app/wiki/Devise)
 - [DeviseInvitable](https://github.com/thuy-econsys/rails_app/wiki/DeviseInvitable)
-  - [customize DeviseInvitable](https://github.com/thuy-econsys/rails_app/wiki/customize-DeviseInvitable)
+  - [DeviseInvitable](https://github.com/thuy-econsys/rails_app/wiki/customize-DeviseInvitable)
 
 ## [RSpec](https://github.com/thuy-econsys/rails_app/wiki/RSpec)
 - [Installation and Setup](https://github.com/thuy-econsys/rails_app/wiki/RSpec-Installation)
@@ -19,7 +19,7 @@
   - [Model tests](https://github.com/thuy-econsys/rails_app/wiki/Model-tests)
 
 ## [ActiveMailer](https://github.com/thuy-econsys/rails_app/wiki/ActiveMailer)
-  - [Customize Mailer](https://github.com/thuy-econsys/rails_app/wiki/customize-Mailer)
+  - [Customize](https://github.com/thuy-econsys/rails_app/wiki/customize-Mailer)
 
 ## [Docker](https://github.com/thuy-econsys/rails_app/wiki/Docker)
 - [Installation and Setup](https://github.com/thuy-econsys/rails_app/wiki/Docker-Installation)
