@@ -5,6 +5,8 @@
 - [Debugging](https://github.com/thuy-econsys/rails_app/wiki/Debug-PostgreSQL)
 
 ## [Devise](https://github.com/thuy-econsys/rails_app/wiki/Devise)
+- [DeviseInvitable](https://github.com/thuy-econsys/rails_app/wiki/DeviseInvitable)
+  - [customize DeviseInvitable](https://github.com/thuy-econsys/rails_app/wiki/customize-DeviseInvitable)
 
 ## [RSpec](https://github.com/thuy-econsys/rails_app/wiki/RSpec)
 - [Installation and Setup](https://github.com/thuy-econsys/rails_app/wiki/RSpec-Installation)
@@ -15,6 +17,9 @@
   - [Controller tests](https://github.com/thuy-econsys/rails_app/wiki/Controller-tests)
   - [Feature tests](https://github.com/thuy-econsys/rails_app/wiki/Feature-tests)
   - [Model tests](https://github.com/thuy-econsys/rails_app/wiki/Model-tests)
+
+## [ActiveMailer](https://github.com/thuy-econsys/rails_app/wiki/ActiveMailer)
+  - [Customize Mailer](https://github.com/thuy-econsys/rails_app/wiki/customize-Mailer)
 
 ## [Docker](https://github.com/thuy-econsys/rails_app/wiki/Docker)
 - [Installation and Setup](https://github.com/thuy-econsys/rails_app/wiki/Docker-Installation)
