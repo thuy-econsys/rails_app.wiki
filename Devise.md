@@ -28,9 +28,6 @@ app/views/devise/
 │   └── _links.html.erb
 └── unlocks
     └── new.html.erb
-
-6 directories, 8 files
-
 ```
 
 But if you only want to customize certain views, you can pass them as options after the `-v` flag. For basic authentication, **registrations/new.html.erb**  is the template for _signing up_ users; **registrations/edit.html.erb**, the template for updating user registration data; **sessions/new.html.erb**, the template for _signing in_ users. 
@@ -40,7 +37,7 @@ rails generate devise:views -v registrations sessions
 
 ## Customize Controllers
 
-Similar to the views, there's also a generator for controllers. Running `rails generate devise:controllers` evokes **Devise::Generators::ControllersGenerator**, which generates the following controllers:
+Similar to the views, there's also a generator for controllers. Running `rails generate devise:controllers` invokes **Devise::Generators::ControllersGenerator**, which generates the following controllers:
 ```bash
 app/controllers/
 ├── application_controller.rb
@@ -52,12 +49,9 @@ app/controllers/
     ├── registrations_controller.rb
     ├── sessions_controller.rb
     └── unlocks_controller.rb
-
-2 directories, 7 files
-
 ```
 
-Methods are included but commented out. If at this point, you're scratching your head about what `super` is, you should stop and don't attempt to override any methods until you understand how [inheritance](https://launchschool.com/books/oo_ruby/read/inheritance) works in Ruby.
+Methods are included but commented out. If at this point, you're scratching your head about what `super` is, you should understand how [inheritance](https://launchschool.com/books/oo_ruby/read/inheritance) works in Ruby, first, before trying to override any Devise methods.
 
 If you only want to expose specific controllers, pass them after the `-c` flag
 ```bash
@@ -70,7 +64,7 @@ Make sure to also direct the router to use your custom controller:
 devise_for :users, :controllers => { registrations: 'users/registrations' }
 ```
 
-At the top level of the controllers directory is **ApplicationController**, which Devise controllers inherit from. Here is where [strong params](https://github.com/heartcombo/devise#strong-parameters) will be configured for the controllers. Note that there are default permitted parameters that do not need to be included, like email and password. And since `:sign_in` already has the permitted parameters that it needs, no need to add here:
+At the top level of the controllers directory is **ApplicationController**, which Devise controllers inherit from. Here is where [strong params](https://github.com/heartcombo/devise#strong-parameters) will be configured for the controllers. Note that there are default permitted parameters that do not need to be included, like email and password. And since `:sign_in` already has the permitted parameters that it needs, no need to adjust here:
 
 ```ruby
 class ApplicationController < ActionController::Base
