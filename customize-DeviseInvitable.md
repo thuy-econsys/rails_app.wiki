@@ -8,7 +8,9 @@ This invokes **DeviseInvitable::Generators::MailerViewsGenerator** which creates
 
   https://github.com/scambra/devise_invitable#configuring-controllers-
 
-  `app/controllers/devise/invitations_controller.rb:19:in `create'`
+  `app/controllers/devise/invitations_controller.rb:19:in 'create'`
+
+  `app/controllers/devise/invitations_controller.rb:80:in 'invite_resource'`
 
 For customizing your controllers, you will be extending **Devise::InvitationsController** which inherits from **DeviseController**:
 ```ruby
@@ -36,7 +38,6 @@ class Users::InvitationsController < Devise::InvitationsController
 
   private
   
-    #  app/controllers/devise/invitations_controller.rb:80:in `invite_resource'
     # this is called when creating invitation
     # should return an instance of resource class
     def invite_resource
