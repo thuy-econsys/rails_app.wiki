@@ -11,15 +11,7 @@ class AddApprovedToUsers < ActiveRecord::Migration[5.2]
 end
 ```
 
-Time to override **Devise::Models::Authenticatable** methods: [`active_for_authentication?`](https://github.com/heartcombo/devise/blob/master/lib/devise/models/authenticatable.rb#L93), [`inactive_message`](https://github.com/heartcombo/devise/blob/master/lib/devise/models/authenticatable.rb#L97). Note that `super` is being called as your methods are _inheriting_ from the **Authenticatable** module and we're technically _adding_ functionality and not completely overriding it. 
-
-Calling `super` in `active_for_authentication?` returns a true. But we're also checking for the condition of `approved?`. The model is _active_, returns true, only if approved. 
-
-If `active_for_authentication?` evaluates to false and therefore the model is _inactive_, `inactive_message` is invoked. Normally the message is `:inactive` but the ternary operator overrides `super`, as `approved?` returns false, so the message is `:not_approved`. 
-
-If at this point, your mind is blown because "How the hell is a _module_ a _superclass_?", read [their explanation](https://github.com/heartcombo/devise/blob/master/lib/devise/models/authenticatable.rb#L37-#L54).
-
-If you're wondering why **Devise::Models::Authenticatable** is not _included_ in the User class below like the [other **devise** modules](https://github.com/heartcombo/devise/tree/master/lib/devise/models), read [this explanation](http://www.railstips.org/blog/archives/2009/05/15/include-vs-extend-in-ruby/) which breaks down _include_ and _extend_ in the context of Ruby. Might help to illuminate the purpose of `super`. A little background in understanding [class and instance variables in Ruby](http://www.railstips.org/blog/archives/2006/11/18/class-and-instance-variables-in-ruby/) as well as [class and instance methods in Ruby](http://www.railstips.org/blog/archives/2009/05/11/class-and-instance-methods-in-ruby/) might be helpful.
+Time to override **Devise::Models::Authenticatable** methods: [`active_for_authentication?`](https://github.com/heartcombo/devise/blob/master/lib/devise/models/authenticatable.rb#L93), [`inactive_message`](https://github.com/heartcombo/devise/blob/master/lib/devise/models/authenticatable.rb#L97):
 
 `app/models/user.rb`
 ```ruby
@@ -40,9 +32,17 @@ class User < ApplicationRecord
 end
 ```
 
+Note that `super` is being called as your methods are _inheriting_ from the **Authenticatable** module and we're technically _adding_ functionality and not completely overriding it. Calling `super` in `active_for_authentication?` returns a true. But we're also checking for the condition of `approved?`. The model is _active_, returns true, only if approved. If `active_for_authentication?` evaluates to false and therefore the model is _inactive_, `inactive_message` is invoked. Normally the message is `:inactive` but the ternary operator overrides `super`, as `approved?` returns false, so the message is `:not_approved`. 
+
+If at this point, your mind is blown because "How the hell is a _module_ a _superclass_?", read [their explanation](https://github.com/heartcombo/devise/blob/master/lib/devise/models/authenticatable.rb#L37-#L54).
+
+If you're wondering why **Devise::Models::Authenticatable** is not _included_ in the User class below like the [other **devise** modules](https://github.com/heartcombo/devise/tree/master/lib/devise/models), read [this explanation](http://www.railstips.org/blog/archives/2009/05/15/include-vs-extend-in-ruby/) which breaks down _include_ and _extend_ in the context of Ruby. Might help to illuminate the purpose of `super`. A little background in understanding [class and instance variables in Ruby](http://www.railstips.org/blog/archives/2006/11/18/class-and-instance-variables-in-ruby/) as well as [class and instance methods in Ruby](http://www.railstips.org/blog/archives/2009/05/11/class-and-instance-methods-in-ruby/) might be helpful.
+
+
+
 ## Controller
 
-Extend **Devise::RegistrationsController** so that we can override the **create** method. The generator generates a bunch of Devise controllers that will not be needed for this instance but informative in exposing the Devise controllers that are available, `rails generate devise:controllers users`. It's possible to generate only specific controllers with the `-c` flag followed by each controller, no commas:
+Extend **Devise::RegistrationsController** so that we can override the **create** method by running, `rails generate devise:controllers users`. It's possible to generate only specific controllers with the `-c` flag followed by each controller, no commas:
 ```bash
 rails generate devise:controllers users -c registrations
 ```
@@ -50,20 +50,18 @@ rails generate devise:controllers users -c registrations
 Also possible to just create the file that you need like by creating `app/controllers/users/registrations_controller.rb` and defining like so:
 ```ruby
 class Users::RegistrationsController < Devise::RegistrationsController
-  before_action :configure_sign_up_params, only: [:create]
 
   def create
-      super
+    super
+
+    if @user.errors.empty?
       AdminMailer.with(user: @user).admin_approval_email.deliver
-  end
-
-  protected
-
-  def configure_sign_up_params
-    devise_parameter_sanitizer.permit(:sign_up, keys: [:attribute])
+    end
   end
 end
 ```
+
+The error check is to make sure email is only sent out for successful signups.
 
 And then you will also need to override the route for registrations controller to route to your **Users::RegistrationsController**:
 
