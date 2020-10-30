@@ -31,8 +31,6 @@ Now you should be able to go to `http://localhost:3000/rails/mailers/example_mai
 
 - [Action Mailer Basics - Previewing Emails](https://guides.rubyonrails.org/action_mailer_basics.html#previewing-emails)
 
----
-
 # Customizing
 
 ## Model 
@@ -74,8 +72,6 @@ Note that `super` is being called as your methods are _inheriting_ from the **Au
 If at this point, your mind is blown because "How the hell is a _module_ a _superclass_?", read [their explanation](https://github.com/heartcombo/devise/blob/master/lib/devise/models/authenticatable.rb#L37-#L54).
 
 If you're wondering why **Devise::Models::Authenticatable** is not _included_ in the User class below like the [other **devise** modules](https://github.com/heartcombo/devise/tree/master/lib/devise/models), read [this explanation](http://www.railstips.org/blog/archives/2009/05/15/include-vs-extend-in-ruby/) which breaks down _include_ and _extend_ in the context of Ruby. Might help to illuminate the purpose of `super`. A little background in understanding [class and instance variables in Ruby](http://www.railstips.org/blog/archives/2006/11/18/class-and-instance-variables-in-ruby/) as well as [class and instance methods in Ruby](http://www.railstips.org/blog/archives/2009/05/11/class-and-instance-methods-in-ruby/) might be helpful.
-
-
 
 ## Controller
 
@@ -122,7 +118,7 @@ class ApplicationMailer < ActionMailer::Base
 end
 ```
 
-Note that in the **Users::RegistrationsController#create** method, the `AdminMailer` passes a key value pair `(user: @user)` to **`.with`**. This creates a **`params[:user]`** for the mailer action `admin_approval_email` to use, similar to how controllers have access to _params_.
+In the **Users::RegistrationsController#create** method, the `AdminMailer` passes a key value pair `(user: @user)` to **`.with`**, which creates a **`params[:user]`** for the mailer action `admin_approval_email` to use, similar to how controllers have access to _params_.
 ```ruby
 class AdminMailer < ApplicationMailer 
   def admin_approval_email
@@ -154,9 +150,9 @@ The Administrators</br>
 </p>
 ```
 
-Note that it's possible to also use **`params[:user]`** here to access the user object.
+It's possible to also use **`params[:user]`** here to access the user object.
 
-Running `rails generate devise:views` generates a lot of views with views subdivided in their own directories, under `app/views/devise/`. Note that the custom mailer is located in `app/views/` which is where the views are located if you run `rails generate mailer CustomMailer` per **ActionMailer** [documentation](https://guides.rubyonrails.org/action_mailer_basics.html#walkthrough-to-generating-a-mailer). 
+Running `rails generate devise:views` generates a lot of views with views subdivided in their own directories, under `app/views/devise/`, including a _devise/mailer_ subdirectory. Note that the custom mailer is located in `app/views/` which is where the views are located if you run `rails generate mailer CustomMailer` per **ActionMailer** [documentation](https://guides.rubyonrails.org/action_mailer_basics.html#walkthrough-to-generating-a-mailer). 
 
 **NOTE:** Possibly need to keep track of this and ensure that Devise does not _override other mailer views_.
 
