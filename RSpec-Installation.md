@@ -24,7 +24,9 @@ $ rails generate rspec:model user
 
 ## Optimize 
 
-Add gem **spring-commands-rspec** to Gemfile. Run `bundle` to install and then `bundle exec spring binstub rspec` to generate an RSpec binstub - create an RSpec executable inside the application’s bin directory. Now instead of running `rspec`, run `bin/rspec`. Speeds should now only be a fraction of the time. Run both to compare.
+Make sure you already have **spring** in your Gemfile and then add gem **spring-commands-rspec** to Gemfile. Run `bundle` to install and then `bundle exec spring binstub rspec` to generate an RSpec binstub - create an RSpec executable inside the application’s bin directory. Now instead of running `rspec`, run `bin/rspec`. Speeds should now only be a fraction of the time. Run both to compare.
+
+OR if you'd rather not add another gem and don't mind prefixing `spring` command to your rspec command, just run `spring rspec` and that's pretty much the same thing, just more typing.
 
 - [Faster test suite start times with the rspec binstub - Everyday Rails Testing with RSpec](https://leanpub.com/everydayrailsrspec/read#leanpub-auto-faster-test-suite-start-times-with-the-rspec-binstub)
 
