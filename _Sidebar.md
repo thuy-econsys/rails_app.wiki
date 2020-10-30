@@ -18,8 +18,8 @@
   - [Feature tests](https://github.com/thuy-econsys/rails_app/wiki/Feature-tests)
   - [Model tests](https://github.com/thuy-econsys/rails_app/wiki/Model-tests)
 
-## [ActiveMailer](https://github.com/thuy-econsys/rails_app/wiki/ActiveMailer)
-  - [Customize](https://github.com/thuy-econsys/rails_app/wiki/customize-Mailer)
+## [ActionMailer](https://github.com/thuy-econsys/rails_app/wiki/Action-Mailer)
+  - [Customize](https://github.com/thuy-econsys/rails_app/wiki/Action-Mailer#customizing)
 
 ## [Docker](https://github.com/thuy-econsys/rails_app/wiki/Docker)
 - [Installation and Setup](https://github.com/thuy-econsys/rails_app/wiki/Docker-Installation)
