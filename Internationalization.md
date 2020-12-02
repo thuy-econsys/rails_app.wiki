@@ -1,11 +1,11 @@
-Rails **_translate_** helper method
+Rails **_translate_** helper method:
 ```ruby
 flash[:notice] = I18n.t(:signed_up, scope: [:devise, :registrations])
 ```
 
 vs 
 
-Devise method 
+Devise method which is essentially a wrapper for Rails method above: 
 ```ruby 
 set_flash_message!(:notice, :signed_up)
 ```
@@ -23,3 +23,4 @@ en:
 
 - [Rails Internationalization (I18n) API | Ruby on Rails Guides](https://guides.rubyonrails.org/i18n.html)
 - [Method: DeviseController#set_flash_message | Documentation for Devise](https://www.rubydoc.info/gems/devise/DeviseController:set_flash_message)
+- [devise custom flash message | Stackoverflow](https://stackoverflow.com/questions/6010407/devise-custom-flash-message/6010594)
