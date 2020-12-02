@@ -10,7 +10,7 @@ Devise method
 set_flash_message!(:notice, org_id_required)
 ```
 
-`config/locales/en.yml`
+`config/locales/devise.en.yml`
 ```yaml
 en:
   devise:
