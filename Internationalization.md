@@ -1,13 +1,13 @@
 Rails **_translate_** helper method
 ```ruby
-flash[:notice] = I18n.t(:org_id_required, scope: [:devise, :registrations])
+flash[:notice] = I18n.t(:signed_up, scope: [:devise, :registrations])
 ```
 
 vs 
 
 Devise method 
 ```ruby 
-set_flash_message!(:notice, org_id_required)
+set_flash_message!(:notice, :signed_up)
 ```
 
 `config/locales/devise.en.yml`
@@ -15,7 +15,7 @@ set_flash_message!(:notice, org_id_required)
 en:
   devise:
     registrations:
-      org_id_required: 'An organization ID is required.'
+      signed_up: "Welcome! You have signed up successfully."
 ```
 
 
