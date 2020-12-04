@@ -24,3 +24,4 @@ en:
 - [Rails Internationalization (I18n) API | Ruby on Rails Guides](https://guides.rubyonrails.org/i18n.html)
 - [Method: DeviseController#set_flash_message | Documentation for Devise](https://www.rubydoc.info/gems/devise/DeviseController:set_flash_message)
 - [devise custom flash message | Stackoverflow](https://stackoverflow.com/questions/6010407/devise-custom-flash-message/6010594)
+- [How to Use Flash Messages in Rails | RubyGuides](https://www.rubyguides.com/2019/11/rails-flash-messages/)
