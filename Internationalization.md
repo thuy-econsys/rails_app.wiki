@@ -18,6 +18,19 @@ en:
       signed_up: "Welcome! You have signed up successfully."
 ```
 
+---
+
+A `translation missing: en.devise.failure.user.not_approved` alert will be generated if you don't add a proper alert to your `config/locales/devise.en.yml` file. Note the nesting of the yaml file in relation to the alert about the missing translation: 
+```yml
+
+en:
+  devise:
+...  
+    failure:
+...
+      user:
+        not_approved: "Your account has not been approved by your administrator yet."
+```
 
 ## References
 
