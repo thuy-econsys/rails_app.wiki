@@ -26,6 +26,7 @@ Setup *environment variables* that will be used in `/config/database.yml` as wel
 $ cat << EOF >> ~/.bash_profile
 > export PG_USERNAME=<user_name>
 > export PG_PASSWORD=<password>
+> export PG_DBNAME=<db_name>
 > export PG_HOST=localhost
 > export PG_PORT=5432
 > EOF
@@ -63,7 +64,7 @@ production:
 
 Login to the psql client with the PostgreSQL *environment variables* and run `\conninfo` inside the psql client to confirm your connection details: 
 ```bash
-$ psql -h $PG_HOST -U $PG_USERNAME -p $PG_PORT rails_app_development
+$ psql -h $PG_HOST -U $PG_USERNAME -p $PG_PORT $PG_DBNAME
 psql (12.4)
 Type "help" for help.
 
