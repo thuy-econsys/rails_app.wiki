@@ -39,8 +39,7 @@ $ bundle install
 ```
 
 Setup `/config/database.yml` to use the PostgreSQL *environment variables*
-```yml
-default: &default
+```ymldefault: &default
   adapter: postgresql
   encoding: unicode
   pool:     <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
@@ -51,7 +50,7 @@ default: &default
 
 development:
   <<: *default
-  database: rails_app_development
+  database: <%= ENV["PG_DBNAME"] || 'rails_app_development' %>
 
 test:
   <<: *default
@@ -59,7 +58,7 @@ test:
 
 production:
   <<: *default
-  database: <%= ENV["PG_DB_NAME"] || 'rails_app_production' %>
+  database: rails_app_production
 ```
 
 Login to the psql client with the PostgreSQL *environment variables* and run `\conninfo` inside the psql client to confirm your connection details: 
