@@ -5,8 +5,6 @@
 - [Debugging](https://github.com/thuy-econsys/rails_app/wiki/Debug-PostgreSQL)
 
 ## [Devise](https://github.com/thuy-econsys/rails_app/wiki/Devise)
-- [DeviseInvitable](https://github.com/thuy-econsys/rails_app/wiki/DeviseInvitable)
-  - [Customize](https://github.com/thuy-econsys/rails_app/wiki/customize-DeviseInvitable)
 
 ## [RSpec](https://github.com/thuy-econsys/rails_app/wiki/RSpec)
 - [Installation and Setup](https://github.com/thuy-econsys/rails_app/wiki/RSpec-Installation)
