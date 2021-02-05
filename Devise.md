@@ -63,8 +63,9 @@ Methods are included but commented out. If at this point, you're scratching your
 Make sure to also direct the router to use your custom controller: 
 
 ```ruby
-devise_for :users, :controllers => { registrations: 'users/registrations' }
+devise_for :users, path: "account", :controllers => { registrations: 'users/registrations' }
 ```
+Note that path is set to _account_ allowing for there to be a separate User Controller route for Administrators to be able to update from a Dashboard page, to avoid any conflict with Users updating their own accounts. 
 
 At the top level of the controllers directory is **ApplicationController**, which Devise controllers inherit from. Here is where [strong_params](https://github.com/heartcombo/devise#strong-parameters) will be configured for the controllers. Note that there are default permitted parameters that do not need to be added to the whitelist, like email and password. And since `:sign_in` already has the permitted parameters that it needs, no need to adjust here:
 
