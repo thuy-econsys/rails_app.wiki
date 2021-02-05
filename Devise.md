@@ -1,15 +1,12 @@
 ## Install
 
-
-
 ```bash
 rails generate devise:install
 ```
 
-Set up your model 
+Generate a Devise Migration file to create your User table with email and password attributes, as well as other columns for some optional Devise modules. Migrate the files after perusing the file and uncommenting the modules that you want to use:
 ```bash
 rails generate devise user
-
 rails db:migrate
 ```
 
@@ -42,7 +39,7 @@ rails generate devise:views -v registrations sessions
 
 ## Customize Controllers
 
-Similar to the views, there's also a generator for controllers. Running `rails generate devise:controllers` invokes **Devise::Generators::ControllersGenerator**, which generates the following controllers:
+Similar to the views, there's also a generator for exposing the controllers for customization. Running `rails generate devise:controllers` invokes **Devise::Generators::ControllersGenerator**, which generates the following controllers:
 ```bash
 app/controllers/
 ├── application_controller.rb
@@ -56,12 +53,12 @@ app/controllers/
     └── unlocks_controller.rb
 ```
 
-Methods are included but commented out. If at this point, you're scratching your head about what `super` is, you should understand how [inheritance](https://launchschool.com/books/oo_ruby/read/inheritance) works in Ruby, first, before trying to override any Devise methods.
-
-If you only want to expose specific controllers, pass them after the `-c` flag
+If you only want to expose specific controllers, pass them after the `-c` flag, no comma separation
 ```bash
 rails generate devise:controllers -c registrations
 ```
+
+Methods are included but commented out. If at this point, you're scratching your head about what `super` is in all the controllers, perhaps understand how [inheritance](https://launchschool.com/books/oo_ruby/read/inheritance) works in Ruby, first, before trying to override any Devise methods.
 
 Make sure to also direct the router to use your custom controller: 
 
