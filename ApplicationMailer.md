@@ -14,23 +14,19 @@
   end
 
 ...
-  protected
 
-  def after_inactive_sign_up_path_for(resource)
-    new_user_session_path
-  end
 end
 ```
 
 `app/mailers/application_mailer.rb`
 ```ruby
 class ApplicationMailer < ActionMailer::Base
-  default from: '$MG_USERNAME' 
+  default from: 'admin@email.com' 
   layout 'mailer'
 end
 ```
 
-Note that in the overridden `Users::RegistrationsController#create` method, the `AdminMailer` passes a key value pair `(user: @user)` to `with`. This creates a `params[:user]` for the mailer action `admin_approval_email` to use, similar to how controllers have access to params.
+Note that in the `Users::RegistrationsController#create` method, the `AdminMailer` passes a key value pair `(user: @user)` to `with`. This creates a `params[:user]` for the mailer action `admin_approval_email` to use, similar to how controllers have access to params.
 
 `app/mailers/admin_mailer.rb`
 ```ruby
