@@ -1,5 +1,3 @@
-# Mailer
-
 
 `app/controllers/users/registrations_controller.rb`
 ```ruby
