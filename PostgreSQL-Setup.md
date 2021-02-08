@@ -13,7 +13,7 @@ Start PostgreSQL server. Option `-l` designates the file path for the log file, 
 $ pg_ctl start -l /usr/local/var/log/postgres.log
 ```
 
-Login to the PostgreSQL client and create a Postgres user role which has privileges of being able to create a database, CREATEDB, ensure user logs in, LOGIN, with a password, PASSWORD. Replace `<user_name>` and `<password>` with your own username and password, respectively. Be sure to remove the brackets but keep the single quotes for the password:
+Login to the PostgreSQL client and create a Postgres user role which has privileges of being able to create a database (CREATEDB), ensure user logs in (LOGIN), with a password (PASSWORD). Replace `<user_name>` and `<password>` with your own username and password, respectively. Be sure to remove the brackets but keep the single quotes for the password:
 ```bash
 $ sudo -u postgres psql
 
