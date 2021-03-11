@@ -1,6 +1,7 @@
 # [Home](https://github.com/thuy-econsys/rails_app/wiki)
 
 ## [Rails Security](https://github.com/thuy-econsys/rails_app/wiki/Security)
+- [Input Validations](https://github.com/thuy-econsys/rails_app/wiki/Input-validations)
 
 ## [PostgreSQL](https://github.com/thuy-econsys/rails_app/wiki/PostgreSQL)
 - [Setup](https://github.com/thuy-econsys/rails_app/wiki/PostgreSQL-Setup)
