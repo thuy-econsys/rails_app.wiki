@@ -1,5 +1,7 @@
 # [Home](https://github.com/thuy-econsys/rails_app/wiki)
 
+## [Rails Security](https://github.com/thuy-econsys/rails_app/wiki/Security)
+
 ## [PostgreSQL](https://github.com/thuy-econsys/rails_app/wiki/PostgreSQL)
 - [Setup](https://github.com/thuy-econsys/rails_app/wiki/PostgreSQL-Setup)
 - [Debugging](https://github.com/thuy-econsys/rails_app/wiki/Debug-PostgreSQL)
