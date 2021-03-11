@@ -1,3 +1,6 @@
+- [ ] enable email notifications for both email as well as password changes in `config/initializers/devise.rb`. Devise disables these by default.
+- [ ] implement [Input Validations](https://github.com/thuy-econsys/rails_app/wiki/Input-validations)
+
 References
 ---
 - [Rails Security Checklist |  eliotsykes/rails-security-checklist GitHub](https://github.com/eliotsykes/rails-security-checklist)
