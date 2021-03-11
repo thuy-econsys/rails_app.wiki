@@ -14,9 +14,6 @@ class User < ApplicationRecord
     if password.present? && !password.match(/\A(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])(?=.*?[#?!@$%^&*-]).*\z/)
       errors.add(:password, 'must include 1 uppercase, 1 lowercase, 1 digit and 1 special character.')
     end
-    # return if password.blank? || password =~ /\A(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])(?=.*?[#?!@$%^&*-]).*\z/
-
-    # errors.add :password, 'must include 1 uppercase, 1 lowercase, 1 digit and 1 special character.'
   end
   def phone_input
     if phone.present? && !phone.match(/\A[+]?[1]?[ \.\-]?([\(]?([0-9]{3})[\)]?[ \.\-]?([0-9]{3})[ \-\.]?([0-9]{4})[ ]?(;|#|x|extension|ext)?[ ]?([0-9]{0,6}))\z/i)
