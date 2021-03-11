@@ -28,7 +28,21 @@ class User < ApplicationRecord
 end
 ```
 
-Devise **validatable** has configurations in **config/initializers/devise.rb** to validate password length and email format. 
+Devise **validatable** has configurations in `config/initializers/devise.rb` to validate password length and email format. Devise's default `email_regexp` only checks for presence of `@` character. Update with a stronger regexp as well as the password length for stronger password strength:
+
+```ruby
+Devise.setup do |config|
+...
+
+  # ==> Configuration for :validatable
+  # Range for password length.
+  config.password_length = 8..128
+
+  # Email regex used to validate email formats. 
+  config.email_regexp = /\A(([a-z0-9][\w\.\-]{0,62}[a-z0-9])@(([a-z0-9][a-z0-9\-]{0,62}[a-z0-9]\.){1,8})([a-z]{2,63}))\z/i
+...
+end
+```
 
 ## RSpec 
 Tests to ensure validations work
