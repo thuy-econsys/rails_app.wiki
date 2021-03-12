@@ -41,6 +41,9 @@ Devise.setup do |config|
 end
 ```
 
+- [Input Validation Cheat Sheet |  OWASP Cheat Sheet Series](https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html)
+- [Input Validation Cheat Sheet | Detact](https://owasp.deteact.com/cheat/cheatsheets/Input_Validation_Cheat_Sheet.html) - based off of OWASP Cheat Sheet Series
+
 ## RSpec 
 Tests to ensure validations work
 
@@ -132,3 +135,6 @@ phone
 ```ruby
 /\A[+]?[1]?[ \.\-]?([\(]?([0-9]{3})[\)]?[ \.\-]?([0-9]{3})[ \-\.]?([0-9]{4})[ ]?(;|#|x|extension|ext)?[ ]?([0-9]{0,6}))\z/i
 ```
+
+- [OWASP Validation Regex Repository](https://owasp.org/www-community/OWASP_Validation_Regex_Repository)
+- [Dangerous Regular Expressions](https://sec.okta.com/articles/2020/07/dangerous-regular-expressions) - tips and best practices
