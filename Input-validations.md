@@ -138,3 +138,5 @@ phone
 
 - [OWASP Validation Regex Repository](https://owasp.org/www-community/OWASP_Validation_Regex_Repository)
 - [Dangerous Regular Expressions](https://sec.okta.com/articles/2020/07/dangerous-regular-expressions) - tips and best practices
+- [Java regex validate password examples](https://mkyong.com/regular-expressions/how-to-validate-password-with-regular-expression/)
+- [JavaScript : HTML Form validation - checking for passwor](https://www.w3resource.com/javascript/form/password-validation.php)
