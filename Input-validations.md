@@ -140,3 +140,4 @@ phone
 - [Dangerous Regular Expressions](https://sec.okta.com/articles/2020/07/dangerous-regular-expressions) - tips and best practices
 - [Java regex validate password examples](https://mkyong.com/regular-expressions/how-to-validate-password-with-regular-expression/)
 - [JavaScript : HTML Form validation - checking for passwor](https://www.w3resource.com/javascript/form/password-validation.php)
+- [How to Find or Validate an Email Address | Regular-Expressions.info](https://www.regular-expressions.info/email.html)
