@@ -61,3 +61,4 @@ postgres=# SELECT * FROM pg_shadow;
 
 ## References 
 - [**psql** - PostgreSQL interactive terminal documentation](https://www.postgresql.org/docs/9.1/app-psql.html)
+- [Error Reporting and Logging](https://www.postgresql.org/docs/13/runtime-config-logging.html)
