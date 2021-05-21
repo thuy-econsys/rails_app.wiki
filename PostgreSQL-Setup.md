@@ -71,3 +71,6 @@ Type "help" for help.
 rails_app_development=> \conninfo
 You are connected to database "rails_app_development" as user "<user_name>" on host "localhost" (address "::1") at port "5432".
 ```
+
+##References
+- [YoLinux Tutorial: The PostgreSQL Database and Linux](http://www.yolinux.com/TUTORIALS/LinuxTutorialPostgreSQL.html)
