@@ -74,3 +74,4 @@ You are connected to database "rails_app_development" as user "<user_name>" on h
 
 ##References
 - [YoLinux Tutorial: The PostgreSQL Database and Linux](http://www.yolinux.com/TUTORIALS/LinuxTutorialPostgreSQL.html)
+- [File Locations | PostgreSQL Documentation ](https://www.postgresql.org/docs/12/runtime-config-file-locations.html)
