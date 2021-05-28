@@ -2,9 +2,10 @@ testing:
 ```yaml
 version: '1'
 services:
-  db:
+  db_master:
     container_name: postgres
     image: postgres:12.5-alpine
+    restart: always
     volumes:
       - postgresql:/var/lib/postgresql/data
     environment:
@@ -18,7 +19,7 @@ services:
     volumes:
       - ./backend:/myapp/backend
     depends_on:
-      - db
+      - db_master
   frontend:
     container_name: frontend
     image: "node:14-alpine"
@@ -26,7 +27,10 @@ services:
     working_dir: /myapp/frontend
     volumes:
       - ./frontend:/myapp/frontend
-    command: "yarn dev"
+    command: "yarn start"
     depends_on:
       - backend
+
+   volumes: 
+     postgresql: {}
 ```
