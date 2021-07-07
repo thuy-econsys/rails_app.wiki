@@ -1,4 +1,3 @@
-[`omniauth-cas`](https://github.com/dlindahl/omniauth-cas) is a developer created strategy for [CAS](https://www.apereo.org/projects/cas) provider based off of the official OmniAuth CAS strategy. See [List of Provider Strategies](https://github.com/omniauth/omniauth/wiki/List-of-Strategies).
 
 - add gem
 - update User model with OmniAuth columns `provider` and `uid`: `rails g migration AddOmniauthToUsers provider:string uid:string`
@@ -12,6 +11,8 @@ end
 - if using Devise, include `:omniauthable` module to Devise in the user model 
 
 # CAS
+
+[`omniauth-cas`](https://github.com/dlindahl/omniauth-cas) is a developer created strategy for [CAS](https://www.apereo.org/projects/cas) provider based off of the official OmniAuth CAS strategy. See [List of Provider Strategies](https://github.com/omniauth/omniauth/wiki/List-of-Strategies).
 
 [OAuth/OpenID Authentication](https://apereo.github.io/cas/5.2.x/installation/OAuth-OpenId-Authentication.html)
 
