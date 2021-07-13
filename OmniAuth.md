@@ -1,14 +1,87 @@
-
 - add gem
-- update User model with OmniAuth columns `provider` and `uid`: `rails g migration AddOmniauthToUsers provider:string uid:string`
-- configure your OmniAuth strategy for desired provider. if using Devise, establish your provider with `config.omniauth` in `config/initializers/devise.rb`. the less Devise-dependent option, especially if you only want to use only OmniAuth to authenticate users, is to configure in a separate file, `config/initializers/omniauth.rb`:
+
+configure OmniAuth strategy for desired provider. be cognizant that setting `config.omniauth` in `config/initializers/devise.rb` will cause authentication to fail as they perform the same actions.
+
 ```ruby
+#config/initalizers/omniauth.rb
 Rails.application.config.middleware.use OmniAuth::Builder do
-  provider :twitter, Rails.application.secrets.omniauth_provider_key, Rails.application.secrets.omniauth_provider_secret
+  provider :google_oauth2, ENV['CLIENT_ID'], ENV['CLIENT_SECRET'], {
+  scope: ['email',
+    'https://www.googleapis.com/auth/gmail.modify'],
+    access_type: 'offline'}
 end
 ```
 
-- if using Devise, include `:omniauthable` module to Devise in the user model 
+## Controller
+
+add action in omniauth_callback controller:
+```ruby
+#app/controllers/users/omniauth_callbacks_controller.rb
+class Users::OmniauthCallbacksController < Devise::OmniauthCallbacksController
+  skip_before_action :verify_authenticity_token, only: :google_oauth2
+
+  def google_oauth2
+    @user = User.from_omniauth(request.env["omniauth.auth"])
+
+    if user.persisted?
+      sign_out_all_scopes
+      flash[:success] = t 'devise.omniauth_callbacks.success', kind: 'Google'
+      sign_in_and_redirect(@user, event: :authentication)
+    else
+      flash[:alert] = t 'devise.omniauth_callbacks.failure', kind: 'Google', reason: "#{auth.info.email} is not authorized."
+      # session["devise.google_oauth2_data"] = request.env["omniauth.auth"].except(:extra) # Removing extra as it can overflow some session stores
+      redirect_to(new_user_session_url)
+    end
+  end
+  ...
+end
+```
+
+`request.env["omniauth.auth"])` retrieves OmniAuth data for the provider, available as a hash. 
+
+## Model
+
+Add attributes for OmniAuth: provider, UID. 
+
+```
+rails g migration AddOmniauthToUsers provider:string uid:string:index
+rails db:migrate
+```
+
+Create `from_omniauth()` referenced in controller above which will find an existing user by the provider and uid fields or otherwise create a new user:
+
+```ruby
+class User < ApplicationRecord
+  devise :registerable, :database_authenticatable,
+        :recoverable, :rememberable, :validatable, :trackable,
+        :omniauthable, omniauth_providers: [:google_oauth2]
+...
+  def self.from_omniauth(auth)
+    where(provider: auth.provider, uid: auth.uid).first_or_create do |user|
+      user.email = auth.info.email
+
+      # ensure only EconSys domain allowed
+      return nil unless user.email =~ /@econsys.com\z/
+
+      user.password = Devise.friendly_token[0, 20]
+    end
+  end
+  ...
+end
+```
+
+### routes
+
+OmniAuth creates a route at `localhost:3000/auth/<provider>` which redirects to provider to authenticate and then redirects to app's callback URI, sending along an access token in the HTTP request param. So add this to the route: 
+
+```ruby
+  devise_for :users, controllers: { omniauth_callbacks: "omniauth_callbacks" }
+
+  get "/auth/:provider/callback" => 'sessions#create'
+```
+
+make sure callback URI `http://localhost:5000/account/auth/google_oauth2/callback` correctly maps to it.
+
 
 # CAS
 
