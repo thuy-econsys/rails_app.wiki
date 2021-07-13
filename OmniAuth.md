@@ -1,4 +1,4 @@
-- add gem
+- add gems 
 
 configure OmniAuth strategy for desired provider. be cognizant that setting `config.omniauth` in `config/initializers/devise.rb` will cause authentication to fail as they perform the same actions.
 
@@ -37,7 +37,7 @@ class Users::OmniauthCallbacksController < Devise::OmniauthCallbacksController
 end
 ```
 
-`request.env["omniauth.auth"])` retrieves OmniAuth data for the provider, available as a hash. 
+`request.env["omniauth.auth"])` retrieves OmniAuth data for the provider, available as a hash. `auth.uid`, `auth.provider` and `auth.info.email` will be used in the User model `from_omniauth` method.
 
 ## Model
 
