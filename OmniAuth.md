@@ -41,7 +41,7 @@ end
 
 ## Model
 
-Add attributes for OmniAuth: provider, UID. 
+If you want to save your user to your User Database, add attributes for OmniAuth: provider, UID. Note this is optional as it's not necessary for authenticating. 
 
 ```
 rails g migration AddOmniauthToUsers provider:string uid:string:index
@@ -57,7 +57,7 @@ class User < ApplicationRecord
         :omniauthable, omniauth_providers: [:google_oauth2]
 ...
   def self.from_omniauth(auth)
-    where(provider: auth.provider, uid: auth.uid).first_or_create do |user|
+    where(email: auth.info.email).first_or_create do |user|
       user.email = auth.info.email
 
       # ensure only EconSys domain allowed
@@ -72,15 +72,18 @@ end
 
 ### routes
 
-OmniAuth creates a route at `localhost:3000/auth/<provider>` which redirects to provider to authenticate and then redirects to app's callback URI, sending along an access token in the HTTP request param. So add this to the route: 
+OmniAuth creates a route at `localhost:3000/auth/<provider>` which redirects to authentication provider which then redirects to app's callback URI, which responds with an access token. So add this to the route: 
 
 ```ruby
   devise_for :users, controllers: { omniauth_callbacks: "omniauth_callbacks" }
-
-  get "/auth/:provider/callback" => 'sessions#create'
 ```
 
-make sure callback URI `http://localhost:5000/account/auth/google_oauth2/callback` correctly maps to it.
+if not using Devise and wiring up your own sessions controller:
+```ruby
+  post 'auth/:provider/callback', to: 'sessions#create'
+```
+
+make sure callback URI `http://localhost:5000/auth/google_oauth2/callback` correctly maps to it.
 
 
 # CAS
