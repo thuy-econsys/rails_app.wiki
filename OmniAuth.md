@@ -59,10 +59,6 @@ class User < ApplicationRecord
   def self.from_omniauth(auth)
     where(email: auth.info.email).first_or_create do |user|
       user.email = auth.info.email
-
-      # ensure only EconSys domain allowed
-      return nil unless user.email =~ /@econsys.com\z/
-
       user.password = Devise.friendly_token[0, 20]
     end
   end
