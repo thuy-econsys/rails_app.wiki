@@ -29,6 +29,8 @@ t.string :provider,
 end
 ```
 
+in the User model, be sure to `include DeviseTokenAuth::Concerns::User` inside the User class.
+
 # Controller
 
 add concern to the base `ApplicationController` to allow access to authentication controller methods as well as an `after_action` that allows for auth token to be changed after each request: 
@@ -57,3 +59,7 @@ Rails.application.config.middleware.insert_before 0, Rack::Cors do
 end
 ```
 
+[Cross Origin Requests (CORS) | devise-token-auth Documentation](https://devise-token-auth.gitbook.io/devise-token-auth/config/cors)
+
+## References
+- [Authentication API with Rails 6.0 and Device Token Auth Gem](https://medium.com/@tunbosunogunlana1/authentication-api-with-rails-6-0-and-device-token-auth-gem-39ca1ad0520e) with RSpec!
