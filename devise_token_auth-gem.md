@@ -21,13 +21,13 @@ class AddAuthColumnsToUsers < ActiveRecord::Migration[5.2]
   def change
     add_column :users, :provider, :string,   null: false, default: "email"
     add_column :users, :uid, :string,        null: false, default: ""
-t.string :provider, 
-    t.string :uid, 
 
     add_index :users, [:uid, :provider],     unique: true
   end
 end
 ```
+
+be aware of the fact that Devise Auth Token depends on Devise Confirmable
 
 in the User model, be sure to `include DeviseTokenAuth::Concerns::User` inside the User class.
 
