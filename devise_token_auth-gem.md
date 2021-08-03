@@ -29,7 +29,19 @@ end
 
 be aware of the fact that Devise Auth Token depends on Devise Confirmable
 
-in the User model, be sure to `include DeviseTokenAuth::Concerns::User` inside the User class.
+in the User model, be sure to include Rails Concern `DeviseTokenAuth` inside the User class and extend the Devise Models so that you can access Devise Modules.
+
+`app/models/user.rb`
+```ruby
+class User < ActiveRecord::Base
+  extend Devise::Models # to access Devise 
+  # Include default devise modules. Others available are:
+  # :confirmable, :lockable, :timeoutable and :omniauthable
+  devise :database_authenticatable, :registerable,
+         :recoverable, :rememberable, :trackable, :validatable
+  include DeviseTokenAuth::Concerns::User
+end
+```
 
 # Controller
 
