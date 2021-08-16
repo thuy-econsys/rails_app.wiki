@@ -1,5 +1,7 @@
 ## Install
 
+possible [unresolved issue with Spring](https://github.com/rails/spring/issues/396) when trying to install Devise as it hangs on Spring and never completes. hacky way was to remove Spring from Gemfile while installing Devise and then adding it back afterwards. 
+
 ```bash
 rails generate devise:install
 ```
