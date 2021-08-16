@@ -6,6 +6,8 @@ possible [unresolved issue with Spring](https://github.com/rails/spring/issues/3
 rails generate devise:install
 ```
 
+this generates Devise configuration files `config/initializers/devise.rb` and `config/locales/devise.en.yml`. 
+
 Generate a Devise Migration file to create your User table with email and password attributes, as well as other columns for some optional Devise modules. Migrate the files after perusing the file and uncommenting the modules that you want to use:
 ```bash
 rails generate devise user
