@@ -33,7 +33,7 @@ in the User model, be sure to include Rails Concern `DeviseTokenAuth` inside the
 
 `app/models/user.rb`
 ```ruby
-class User < ActiveRecord::Base
+class User < ApplicationRecord
   extend Devise::Models # to access Devise 
   # Include default devise modules. Others available are:
   # :confirmable, :lockable, :timeoutable and :omniauthable
