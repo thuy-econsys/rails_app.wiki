@@ -1,6 +1,6 @@
 Setup *environment variable* for designating location of the PostgreSQL data directory. Note that the location of this directory is specific to MacOSX:
 ```bash
-$ echo 'echo PGDATA=/usr/local/var/postgres' >> ~/.bash_profile
+$ echo 'export PGDATA=/usr/local/var/postgres' >> ~/.bash_profile
 ```
 
 Initialize database. This needs to be performed only once to establish the database system. There will be an error stating that your data directory already "exists but is not empty" if you run this again: 
